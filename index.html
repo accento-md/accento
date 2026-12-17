@@ -414,6 +414,10 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -22px rgba(35,
 // Date de contact – completează aici (apar în secțiunea Contact și la confirmarea comenzii)
 const CONTACT = { telefon: '+37360563990', instagram: 'accento.md', email: 'accento.md@gmail.com' };
 
+// Adresa scriptului Google (Web app) care primește comenzile în Google Sheets și trimite notificarea pe Telegram.
+// Lipește între ghilimele linkul care se termină cu /exec. Dacă rămâne gol, clientul primește doar rezumatul de copiat.
+const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxr29pv-2OOULcSwfytwLmGGYQnrBtc7ihlnO72HUvpvGSjL0UfbsFi6MUKFzI8S2F7/exec';
+
 const CATS = {
   bijuterii: 'Bijuterii', ceasuri: 'Ceasuri', accesorii: 'Genți și accesorii', casa: 'Pentru casă'
 };
@@ -612,8 +616,12 @@ function drawCart() {
   if (done) {
     $('#dTitle').textContent = 'Mulțumim!';
     const c = [CONTACT.telefon && `telefon ${esc(CONTACT.telefon)}`, CONTACT.instagram && `Instagram ${esc(CONTACT.instagram)}`, CONTACT.email && `e-mail ${esc(CONTACT.email)}`].filter(Boolean).join(', ');
-    body.innerHTML = `<div class="ok"><h4>Comanda ${esc(done.nr)} e pregătită</h4>
-      <p style="margin:0">Copiază rezumatul de mai jos și trimite-l${c ? ' pe ' + c : ''}, ca să confirmăm disponibilitatea și livrarea.</p>
+    body.innerHTML = done.sent
+      ? `<div class="ok"><h4>Comanda ${esc(done.nr)} a fost trimisă</h4>
+      <p style="margin:0">Am primit comanda ta. Te contactăm în curând la numărul indicat ca să confirmăm disponibilitatea și livrarea.</p>
+      <pre id="sum">${esc(done.text)}</pre></div>`
+      : `<div class="ok"><h4>Comanda ${esc(done.nr)} e pregătită</h4>
+      <p style="margin:0">${ORDER_URL ? 'Nu am reușit să trimitem comanda automat. ' : ''}Copiază rezumatul de mai jos și trimite-l${c ? ' pe ' + c : ''}, ca să confirmăm disponibilitatea și livrarea.</p>
       <pre id="sum">${esc(done.text)}</pre></div>`;
     foot.innerHTML = `<button class="btn" id="copy">Copiază comanda</button><button class="btn o" data-close>Închide</button>`;
     return;
@@ -630,10 +638,11 @@ function drawCart() {
       <label>Livrare<select name="liv"><option>Livrare prin curier</option><option>Ridicare personală</option></select></label>
       <label id="adrL">Adresa de livrare<input name="adr" autocomplete="street-address" placeholder="Localitate, stradă, nr."></label>
       <label>Observații <span class="opt">(opțional)</span><textarea name="obs" placeholder="Mărime inel, mesaj pe felicitare, „gift box”…"></textarea></label>
+      <input name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <span class="err" id="err" role="alert"></span>
     </form>`;
     foot.innerHTML = `<div class="tot"><span>Total (${items()} buc.)</span><b>${lei(total())}</b></div>
-      <button class="btn" type="submit" form="ord" style="justify-content:center">Trimite comanda</button>
+      <button class="btn" type="submit" form="ord" id="sendBtn" style="justify-content:center">Trimite comanda</button>
       <button class="btn o" id="back" style="justify-content:center">Înapoi la coș</button>`;
     const f = $('#ord'); f.liv.onchange = () => { $('#adrL').style.display = f.liv.value.startsWith('Livrare') ? '' : 'none'; };
     f.onsubmit = submit; return;
@@ -648,8 +657,10 @@ function drawCart() {
     <small style="color:var(--mute);text-align:center">Nu ai nevoie de cont. Confirmăm comanda telefonic.</small>`;
 }
 function openCart() { drawCart(); $('#drawer').classList.add('on'); $('#ov').classList.add('on'); document.body.style.overflow = 'hidden'; $('#dClose').focus(); }
-function submit(e) {
+let sending = false;
+async function submit(e) {
   e.preventDefault();
+  if (sending) return;
   const f = e.target, v = k => f[k].value.trim();
   const curier = v('liv').startsWith('Livrare');
   if (!v('nume')) return showErr('Scrie numele, te rugăm.', f.nume);
@@ -658,7 +669,20 @@ function submit(e) {
   const d = new Date(), nr = 'AC-' + String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(Math.random()*900)+100);
   const lines = cart.map(i => { if (isGB(i)) { const r = gbPrice(i.gb); return [`• Gift Box personalizat × ${i.q} — ${lei(r.fin * i.q)}`, ...i.gb.map(x => { const p = byId(x.id); return `   – ${p.n}${x.v ? ' (' + x.v + ')' : ''} × ${x.q} — ${lei(priceOf(p, x.v) * x.q)}`; }), r.save ? `   Preț inițial ${lei(r.sub)}, reducere set cadou −${lei(r.save)}` : ''].filter(Boolean).join('\n'); } const p = byId(i.id); return `• ${p.n}${i.v ? ' (' + i.v + ')' : ''} × ${i.q} — ${lei(priceOf(p, i.v) * i.q)}`; });
   const text = [`Comanda ${nr} – Accento`, '', ...lines, '', `Total: ${lei(total())}`, '', `Nume: ${v('nume')}`, `Telefon: ${v('tel')}`, `Livrare: ${v('liv')}`, curier ? `Adresa: ${v('adr')}` : '', v('obs') ? `Observații: ${v('obs')}` : ''].filter((l,i,a) => l || a[i-1]).join('\n').trim();
-  done = {nr, text}; cart = []; save(); badge(); drawCart();
+  let sent = false;
+  if (ORDER_URL && !v('site_web')) {
+    sending = true; const b = $('#sendBtn'); if (b) { b.disabled = true; b.textContent = 'Se trimite…'; }
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+    try {
+      const r = await fetch(ORDER_URL, { method: 'POST', body: JSON.stringify({
+        nr, nume: v('nume'), tel: v('tel'), liv: v('liv'), adr: curier ? v('adr') : '', obs: v('obs'),
+        produse: lines.join('\n'), total: total(), text }), signal: ac.signal });
+      const j = await r.json(); sent = !!(j && j.ok);
+    } catch (err) { sent = false; }
+    clearTimeout(to); sending = false;
+    if (b) { b.disabled = false; b.textContent = 'Trimite comanda'; }
+  }
+  done = {nr, text, sent}; cart = []; save(); badge(); drawCart();
 }
 function showErr(m, el) { $('#err').textContent = m; el.focus(); }
 
