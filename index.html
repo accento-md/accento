@@ -81,10 +81,9 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 .qk button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;font-weight:500}
 .qk button:hover{background:var(--g);color:var(--on);border-color:var(--g)}
 .vis{position:relative;overflow:hidden;background:var(--card);min-height:420px}
-.vis img.sl,.vis video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vis img.sl{opacity:0;transition:opacity 1.3s ease;transform:scale(var(--z,1))}
-.vis img.sl.on{opacity:1;animation:kb 7s ease-out both}
-.vis video[hidden]{display:none}
+.vis video.sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.vis video.sl.on{opacity:1}
+.vis .now.off{opacity:0;pointer-events:none}
 .promo{position:absolute;z-index:2;top:20px;right:20px;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#FAF6F0;color:#17462E;font-size:14px;font-weight:700;text-decoration:none;box-shadow:var(--sh)}
 .promo svg{width:18px;height:18px}
 .now{position:absolute;z-index:2;left:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:20px;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);color:#232623;border:0;cursor:pointer;text-align:left;max-width:calc(100% - 40px);box-shadow:var(--sh);transition:transform .25s}
@@ -113,7 +112,6 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
       <div class="qk"><button data-f="bijuterii">Bijuterii</button><button data-f="ceasuri">Ceasuri</button><button data-f="accesorii">Genți și accesorii</button><button data-f="casa">Pentru casă</button></div>
     </div>
     <div class="vis" id="vis">
-      <video id="hvid" autoplay muted loop playsinline preload="metadata" hidden aria-label="Video cu produsele Accento"><source src="img/video-produse.mp4" type="video/mp4"></video>
       <a class="promo" href="#gift-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8Zm0 0c2-4 6-4 6-1.5S14 8 12 8Z"/></svg>Gift Box: reducere de la 2 produse</a>
       <button class="now" id="now"><img id="nowImg" src="img/ceas-digital-travertin.jpg" alt=""><span><small>În imagine</small><b id="nowName">Ceas digital retro</b><em id="nowPr"></em></span></button>
       <div class="dots" id="dots"></div>
@@ -845,30 +843,51 @@ $('#modeBtn').onclick = () => setMode(document.documentElement.dataset.mode === 
 const mqDark = matchMedia('(prefers-color-scheme: dark)');
 mqDark.addEventListener('change', e => { let saved = null; try { saved = localStorage.getItem('accento-mode'); } catch (er) {} if (!saved) setMode(e.matches ? 'dark' : 'light'); });
 
-// ---- Acasă: slideshow (sau video, dacă există img/video-produse.mp4) ----
+// ---- Acasă: 6 videouri scurte (3 s), pe rând, în buclă, cu crossfade ----
 const SL = [
-  {id:'ceas-digital-travertin', img:'hero-1'}, {id:'ceas-clasic-zimtat', img:'hero-2', v:'Auriu'},
-  {id:'ochelari-fara-rama', img:'hero-3'}, {id:'bratara-masiva', img:'hero-4'},
-  {id:'portofel-cafeniu', img:'hero-5', z:1.25}, {id:'set-decantor', img:'hero-6', z:1.35}
-].filter(x => byId(x.id));
+  {src:'hero-1', id:'ochelari-fara-rama'}, {src:'hero-2', id:'set-insertii-marmorate'},
+  {src:'hero-3', id:'ceas-pagani-cadran-verde'}, {src:'hero-4', id:'decantor-bombat-rotative'},
+  {src:'hero-5', id:''}, {src:'hero-6', id:'ceas-digital-travertin'}
+];
 const vis = $('#vis'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-vis.insertAdjacentHTML('afterbegin', SL.map((x, k) => `<img class="sl${k ? '' : ' on'}"${x.z ? ` style="--z:${x.z}"` : ''} src="img/${x.img}.jpg" alt="${esc(byId(x.id).n)}"${k ? ' loading="lazy"' : ''}>`).join(''));
-$('#dots').innerHTML = SL.map((x, k) => `<button data-sl="${k}" aria-label="Imaginea ${k + 1}" aria-current="${!k}"></button>`).join('');
-let si = 0, sTimer;
-function slide(n) {
-  si = (n + SL.length) % SL.length;
-  vis.querySelectorAll('img.sl').forEach((im, k) => im.classList.toggle('on', k === si));
+vis.insertAdjacentHTML('afterbegin', SL.map((x, k) => k === 0
+  ? `<video class="sl on" src="img/${x.src}.mp4" poster="img/hero-poster.jpg" muted playsinline ${calm ? '' : 'autoplay '}preload="auto" aria-hidden="true"></video>`
+  : `<video class="sl" src="img/${x.src}.mp4" muted playsinline preload="metadata" aria-hidden="true"></video>`).join(''));
+const VIDS = [...vis.querySelectorAll('video.sl')];
+VIDS.forEach(v => { v.muted = true; v.defaultMuted = true; });
+$('#dots').innerHTML = SL.map((x, k) => `<button data-sl="${k}" aria-label="Video ${k + 1}" aria-current="${!k}"></button>`).join('');
+let si = 0, turning = false;
+const FADE = 1.4;                       // durata crossfade (s), aceeași ca în CSS
+function showInfo() {
   $('#dots').querySelectorAll('button').forEach((d, k) => d.setAttribute('aria-current', k === si));
-  const x = SL[si], p = byId(x.id);
-  $('#nowImg').src = 'img/' + imgOf(p, x.v) + '.jpg'; $('#nowName').textContent = p.n;
-  $('#nowPr').textContent = (p.from ? 'de la ' : '') + lei(p.pr); $('#now').dataset.open = p.id;
+  const p = SL[si].id && byId(SL[si].id), now = $('#now');
+  now.classList.toggle('off', !p);
+  if (p) { $('#nowImg').src = 'img/' + p.id + '.jpg'; $('#nowName').textContent = p.n; $('#nowPr').textContent = (p.from ? 'de la ' : '') + lei(p.pr); now.dataset.open = p.id; }
 }
-function auto() { clearInterval(sTimer); if (!calm) sTimer = setInterval(() => slide(si + 1), 5500); }
-if (SL.length) { slide(0); auto(); }
-$('#dots').addEventListener('click', e => { const b = e.target.closest('[data-sl]'); if (b) { slide(+b.dataset.sl); auto(); } });
-const hv = $('#hvid');
-hv.addEventListener('loadeddata', () => { hv.hidden = false; vis.classList.add('video'); clearInterval(sTimer); hv.play().catch(() => {}); });
-hv.load();
+function go(n) {
+  const prev = VIDS[si];
+  si = (n + VIDS.length) % VIDS.length;
+  const cur = VIDS[si];
+  if (cur === prev) return;
+  cur.currentTime = 0;
+  if (!calm) cur.play().catch(() => {});
+  cur.classList.add('on'); prev.classList.remove('on');
+  setTimeout(() => { if (VIDS[si] !== prev) { prev.pause(); prev.currentTime = 0; } }, FADE * 1000 + 100);
+  VIDS[(si + 1) % VIDS.length].preload = 'auto';   // pregătește următorul video
+  showInfo(); turning = false;
+}
+VIDS.forEach((v, k) => {
+  // pornește următorul puțin înainte de final, ca trecerea să fie lină
+  v.addEventListener('timeupdate', () => {
+    if (calm || k !== si || turning || !v.duration) return;
+    if (v.currentTime >= v.duration - FADE * 0.75) { turning = true; go(si + 1); }
+  });
+  v.addEventListener('ended', () => { if (k === si && !calm && !turning) { turning = true; go(si + 1); } });
+});
+if (!calm) { VIDS[0].play().catch(() => {}); VIDS[1].preload = 'auto'; }
+showInfo();
+$('#dots').addEventListener('click', e => { const b = e.target.closest('[data-sl]'); if (b) go(+b.dataset.sl); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !calm) VIDS[si].play().catch(() => {}); });
 
 // bandă cu produse
 const MQ = P.map(p => `<button class="mi2" data-open="${p.id}"><img src="img/${p.id}.jpg" alt="" loading="lazy"><span><b>${esc(p.n)}</b><small>${p.from ? 'de la ' : ''}${lei(p.pr)}</small></span></button>`).join('');
