@@ -34,8 +34,12 @@ Te rog să păstrezi designul și funcțiile existente și să modifici doar ce 
 - Culori: fundal #FAF6F0, carduri #F2ECE3, text #232623, butoane #17462E. Titlurile sunt cu font serif.
 - Contact: telefon +37360563990, Instagram accento.md (cu cod QR în img/qr-instagram.svg), email accento.md@gmail.com.
 
+- Perechi cu preț de set (PAIRS): ceas minimalist alb + negru = 999 lei, în coș și în Gift Box.
+  În Gift Box perechea are preț fix și nu intră în reducerea de cutie.
+- Variantele pot avea `old` (preț tăiat + „Economisești”), iar produsul poate avea `nt` (notă sub butonul de cumpărare).
+
 ## Reguli
-- În numele și descrierile produselor nu folosesc nume de mărci străine (Lacoste, Calvin Klein etc.).
+- Mărcile producătorilor de ceasuri (Casio, Pagani Design, Poedagar, Dearno, Benyar, Pladen, Tomi, Fairwhale) se pot scrie. Pentru Calvin Klein se scrie doar „CK”, iar colierul cu logo Lacoste apare ca „Colier luxos”.
 - Pozele noi se micșorează la cel mult 1000 px pe latura lungă, JPEG de calitate 80, cu numele egal cu id-ul produsului.
 
 ## Comenzi

@@ -123,7 +123,7 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 
 <style>
 .mq{overflow:hidden;padding:26px 0 6px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.mqt{display:flex;gap:14px;width:max-content;animation:mq 110s linear infinite}
+.mqt{display:flex;gap:14px;width:max-content;animation:mq 230s linear infinite}
 .mq:hover .mqt,.mq:focus-within .mqt{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mi2{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:var(--card);border-radius:999px;border:0;cursor:pointer;flex:none}
@@ -155,6 +155,9 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 .col .ph img{position:absolute;inset:0}
 .col .ph img.b{opacity:0;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .col:hover .ph img.b{opacity:1}
+/* pe telefon (fără mouse): pozele se schimbă singure, lent, pe rând */
+@media (hover:none){.col .ph img.b{animation:colSwap 9s ease-in-out infinite}.col:nth-child(2) .ph img.b{animation-delay:-2.25s}.col:nth-child(3) .ph img.b{animation-delay:-4.5s}.col:nth-child(4) .ph img.b{animation-delay:-6.75s}}
+@keyframes colSwap{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
 .col h3{display:inline-block;padding-bottom:3px;background:linear-gradient(var(--g),var(--g)) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .3s}
 .col:hover h3{background-size:100% 1px;color:var(--gt)}
 @media(max-width:700px){.cols{grid-template-columns:1fr}.col{grid-template-columns:minmax(0,32fr) minmax(0,68fr);min-height:210px}.col h3{font-size:24px}.col small{font-size:18px}}
@@ -471,7 +474,32 @@ const P = [
   {id:'set-insertii-marmorate', n:'Set brățară și inel cu inserții albe marmorate', c:'bijuterii', pr:599, t:['ea'], vl:'Opțiune', g:['set-insertii-marmorate-bratara','set-insertii-marmorate-inel'], v:[{n:'Set – brățară + inel', pr:599},{n:'Doar brățara', pr:399, img:'set-insertii-marmorate-bratara'},{n:'Doar inelul', pr:349, img:'set-insertii-marmorate-inel'}], d:'Brățară rigidă și inel asortat, argintii, cu inserții albe cu aspect de marmură și un mic rând de cristale. Le iei în set sau separat.', x:['Inserții albe marmorate + cristale','Set: 599 lei – economisești 149 lei','Brățară: 399 lei · Inel: 349 lei']},
   {id:'bratara-cifre-romane', n:'Brățară rigidă cu cifre romane', c:'bijuterii', pr:399, t:['ea'], d:'Brățară rigidă, subțire, argintie, cu cifre romane gravate pe toată lungimea. Fină și ușor de asortat.', x:['Brățară rigidă','Cifre romane gravate','Finisaj argintiu']},
   {id:'bratara-tenis-alb-negru', n:'Brățară tip tenis cu cristale albe și negre', c:'bijuterii', pr:579, t:['ea'], d:'Brățară tip tenis, argintie, cu elemente în formă de stea pline de cristale și pietre rotunde albe și negre alternate. Închizătoare cu cristale.', x:['Cristale albe și negre','Elemente în formă de stea','Închizătoare sigură cu cristale']},
-  {id:'curea-full-black', n:'Curea full black cu cataramă tip placă', c:'accesorii', pr:299, t:['el'], d:'Curea neagră din piele cu cataramă tip placă, neagră mată, fără logo. Sobră și ușor de purtat la orice ținută.', x:['Complet neagră','Cataramă tip placă, mată','Fără găuri, cu prindere interioară și capăt ascuns']}
+  {id:'curea-full-black', n:'Curea full black cu cataramă tip placă', c:'accesorii', pr:299, t:['el'], d:'Curea neagră din piele cu cataramă tip placă, neagră mată, fără logo. Sobră și ușor de purtat la orice ținută.', x:['Complet neagră','Cataramă tip placă, mată','Fără găuri, cu prindere interioară și capăt ascuns']},
+  {id:'ceas-tomi-mecanism-vizibil', n:'Ceas Tomi cu mecanism vizibil și 2 curele', c:'ceasuri', pr:649, t:['el'], d:'Ceas Tomi cu carcasă neagră, cadran negru cu cifre romane și o fereastră prin care se vede mecanismul, cu detalii aurii. Vine într-o cutie cadou cu două curele din piele, maro și neagră, ușor de schimbat.', x:['Mecanism vizibil pe cadran','2 curele din piele: maro și neagră','Cutie cadou inclusă']},
+  {id:'ceas-pagani-cadran-verde', n:'Ceas Pagani Design, cadran verde', c:'ceasuri', pr:1890, t:['el'], g:['ceas-pagani-cadran-verde-detaliu'], d:'Ceas Pagani Design bicolor, argintiu cu auriu: cadran verde mentă cu reflexe solare, lunetă aurie zimțată și brățară metalică cu zale fine. Are geam de safir, rezistent la zgârieturi, și afișaj pentru dată.', x:['Geam de safir','Lunetă zimțată, finisaj bicolor','Afișaj dată','Cutie cadou inclusă']},
+  {id:'ceas-poedagar-cifre-arabe', n:'Ceas Poedagar cu cifre arabe orientale', c:'ceasuri', pr:829, t:['el'], d:'Ceas Poedagar argintiu, cu carcasă octogonală periată și cadran deschis la culoare, cu cifre arabe orientale (٣ ٦ ٩ ١٢). Afișează ziua săptămânii și data.', x:['Mecanism quartz','Cifre arabe orientale','Afișaj zi și dată','Brățară din oțel inoxidabil']},
+  {id:'ceas-dearno-dreptunghiular-albastru', n:'Ceas Dearno dreptunghiular, cadran albastru', c:'ceasuri', pr:559, t:['el'], d:'Ceas Dearno cu carcasă dreptunghiulară cu colțuri teșite și cadran albastru texturat cu linii fine. Un design contemporan, bun pentru purtarea de zi cu zi.', x:['Mecanism quartz precis','Brățară metalică rezistentă','Design contemporan','Ideal pentru utilizare zilnică']},
+  {id:'ceas-poedagar-auriu', n:'Ceas Poedagar auriu, curea din piele', c:'ceasuri', pr:729, t:['el'], d:'Ceas Poedagar cu carcasă aurie rotunjit-pătrată, cadran alb cu linii orizontale și indexuri aurii, pe curea din piele. Modern și elegant.', x:['Design modern și elegant','Mecanism quartz precis','Afișaj dată','Curea din piele']},
+  {id:'ceas-poedagar-negru', n:'Ceas Poedagar argintiu, cadran negru', c:'ceasuri', pr:729, t:['el'], g:['ceas-poedagar-negru-detaliu'], d:'Ceas Poedagar cu carcasă argintie periată, cadran negru cu linii orizontale și indexuri luminoase, pe curea din piele. Modern și elegant.', x:['Design modern și elegant','Mecanism quartz precis','Afișaj dată','Curea din piele']},
+  {id:'ceas-dearno-albastru-degrade', n:'Ceas Dearno, cadran albastru degrade', c:'ceasuri', pr:620, t:['el'], d:'Ceas Dearno argintiu cu carcasă rotunjit-pătrată și cadran albastru în degrade, cu linii orizontale. Modern, comod și ușor de asortat.', x:['Design modern și elegant','Confortabil la purtare','Potrivit pentru zilnic sau evenimente','Brățară din oțel inoxidabil']},
+  {id:'ceas-dearno-argintiu-carouri', n:'Ceas Dearno argintiu, cadran texturat', c:'ceasuri', pr:678, t:['el'], d:'Eleganță și rafinament într-un singur accesoriu. Ceasul Dearno argintiu impresionează prin carcasa octogonală cu lunetă periată, cadranul alb cu model în carouri și aspectul versatil. Potrivit atât pentru ținutele de zi cu zi, cât și pentru ocazii speciale.', x:['Mecanism quartz','Cadran texturat, afișaj dată','Brățară din oțel inoxidabil','Cutie cadou inclusă']},
+  {id:'ceas-minimalist', n:'Ceas minimalist mat, alb sau negru', c:'ceasuri', pr:549, t:['el','ea'], vl:'Alege', nt:'Include împachetare cadou elegantă', g:['ceas-minimalist-alb','ceas-minimalist-negru'], v:[{n:'Set 2 ceasuri (Alb + Negru)', pr:999, old:1098, img:'ceas-minimalist'},{n:'Ceas Alb', pr:549, img:'ceas-minimalist-alb'},{n:'Ceas Negru', pr:549, img:'ceas-minimalist-negru'}], d:'Ceas cu design minimalist și modern, complet mat, fără logo pe cadran. Îl alegi alb, negru sau în set de două, ideal ca dar pentru un cuplu.', x:['Design minimalist și modern','Mecanism quartz precis și fiabil','Variante: negru mat și alb mat','Brățară confortabilă și rezistentă','Livrat într-o cutie elegantă, ideală pentru cadou']},
+  {id:'ceas-fairwhale-sport', n:'Ceas sport Fairwhale FW-4360, cronograf', c:'ceasuri', pr:1239, t:['el'], g:['ceas-fairwhale-sport-detaliu'], d:'Mark Fairwhale FW-4360, un ceas sport cu design modern și impunător: carcasă albă masivă, cadran negru cu accente portocalii, trei subcadrane de cronograf și curea din silicon portocalie.', x:['Funcție cronograf (start / reset)','Afișaj dată','Curea din silicon','Cutie cadou inclusă']},
+  {id:'ceas-benyar-automatic', n:'Ceas Benyar automatic, cadran negru', c:'ceasuri', pr:1880, t:['el'], d:'Benyar BY-5176, un ceas bărbătesc mecanic cu design premium: cadran negru cu indexuri luminoase și accente portocalii, carcasă și brățară metalică. Mecanismul automatic nu are nevoie de baterie, se încarcă din mișcarea mâinii.', x:['Mecanism automatic, fără baterie','Rezistență la apă 5 ATM','Geam Hardlex rezistent la zgârieturi','Carcasă de aproximativ 41 mm','Potrivit pentru ținute business sau casual']},
+  {id:'ceas-pagani-alb-texturat', n:'Ceas Pagani Design PD-1734, cadran alb texturat', c:'ceasuri', pr:2130, t:['el'], g:['ceas-pagani-alb-texturat-detaliu'], d:'Pagani Design PD-1734, un model elegant și masculin, potrivit pentru zi cu zi și pentru ocazii speciale. Cadranul alb texturat, ca gheața, e pus în valoare de indexurile și acele aurii.', x:['Cadran alb texturat cu detalii aurii','Carcasă și brățară din oțel inoxidabil','Rezistență la apă 100 m','Mecanism quartz precis și fiabil']},
+  {id:'ceas-benyar-cronograf-verde', n:'Ceas Benyar cronograf, cadran verde', c:'ceasuri', pr:1389, t:['el'], d:'Benyar BY-5225M, un cronograf cu cadran verde texturat, subcadran cu soare și lună și carcasă masivă din oțel inoxidabil.', x:['Mecanism quartz, cronograf','Cadran verde, afișaj dată','Carcasă și brățară din oțel inoxidabil','Cutie Benyar inclusă']},
+  {id:'ceas-benyar-cronograf-albastru', n:'Ceas Benyar cronograf, cadran albastru', c:'ceasuri', pr:1290, t:['el'], d:'Benyar BY-5140, un cronograf cu cadran albastru cu linii orizontale, trei subcadrane și afișaj pentru dată. Potrivit pentru purtarea de zi cu zi și pentru un look mai clasic.', x:['Cronograf quartz, 3 subcadrane + dată','Brățară din oțel','Rezistență la apă 3 ATM','Carcasă de aproximativ 44 mm']},
+  {id:'ceas-casio-a168wa', n:'Ceas Casio A168WA-1, digital retro', c:'ceasuri', pr:1099, t:['el','ea'], d:'Casio A168WA-1, ceasul digital clasic în stil retro, cu carcasă și brățară argintii. Are iluminare a ecranului, alarmă și cronometru. Vine în cutia metalică Casio.', x:['Afișaj digital: oră, zi și dată','Iluminare ecran, alarmă, cronometru','Rezistent la apă (WR)','Cutie metalică Casio']},
+  {id:'ceas-casio-gshock-verde', n:'Ceas Casio G-Shock GA-B2100-3A, verde militar', c:'ceasuri', pr:2990, t:['el'], g:['ceas-casio-gshock-verde-detaliu'], d:'Casio G-Shock GA-B2100-3A, un ceas verde militar ultra-rezistent, ranforsat cu carbon. Se încarcă solar de la orice sursă de lumină și se conectează prin Bluetooth la telefon pentru ora exactă.', x:['Alimentare solară (Tough Solar), fără schimb de baterie','Bluetooth: oră automată și „Găsire telefon”','Anti-șoc, rezistent la apă 200 m','Iluminare LED automată, oră mondială, cronometru, temporizator, 5 alarme']},
+  {id:'ceas-casio-mtp-1381', n:'Ceas Casio MTP-1381D-7A, cadran argintiu', c:'ceasuri', pr:1650, t:['el'], g:['ceas-casio-mtp-1381-detaliu'], d:'Casio MTP-1381D-7A, eleganță clasică și fiabilitate: cadran argintiu cu model radial, afișaj pentru zi și dată, carcasă și brățară din oțel inoxidabil.', x:['Mecanism quartz, baterie de aproximativ 3 ani','Afișaj zi + dată','Geam mineral, rezistență la apă 50 m (5 ATM)','Carcasă 39,9 × 46,6 × 8,9 mm, 104 g']},
+  {id:'ceas-casio-aq230-alb', n:'Ceas Casio AQ-230A-7, cadran alb', c:'ceasuri', pr:1270, t:['el','ea'], d:'Casio AQ-230A-7, ceas quartz analog-digital în stil retro, cu cadran alb și brățară din oțel inoxidabil. Compact, elegant și versatil, merge la ținute casual și la un stil mai clasic.', x:['Afișaj analogic + digital','Afișare zi și dată','Brățară din oțel inoxidabil','Rezistență la apă 3 ATM']},
+  {id:'ceas-casio-aq230-piersica', n:'Ceas Casio Vintage AQ-230A-4, cadran piersică', c:'ceasuri', pr:1630, t:['el','ea'], d:'Casio Vintage AQ-230A-4, un model unisex retro-elegant, cu afișaj dublu (ace analogice și ecran digital) și cadran în nuanță piersică. Vine nou, în cutia metalică originală, cu etichetă și manual.', x:['Afișaj dublu: analogic + digital','Cronometru, alarmă, calendar automat, format 12/24h','Brățară din oțel inoxidabil','Cutie metalică originală']},
+  {id:'ceas-who-cares', n:'Ceas „Who Cares”, auriu roz', c:'ceasuri', pr:690, t:['el','ea'], d:'Un ceas nonconformist, ideal pentru un cadou original: carcasă octogonală auriu roz și cadran cu mesajul ironic „Who cares, I’m already late”, cu cifrele adunate grămadă în partea de jos.', x:['Carcasă octogonală auriu roz','Curea din silicon negru','Nou, în cutie','Cadou original și amuzant']},
+  {id:'ceas-pladen-maro', n:'Ceas Pladen auriu roz, cadran maro', c:'ceasuri', pr:910, t:['el'], d:'Ceas bărbătesc Pladen cu design premium: carcasă solidă auriu roz, cadran maro texturat cu cifre clare și curea din silicon maro, comodă și rezistentă.', x:['Carcasă auriu roz','Cadran maro texturat, afișaj dată','Curea din silicon maro','Nou, în cutie']},
+  {id:'ceas-pladen-albastru', n:'Ceas Pladen argintiu, cadran albastru', c:'ceasuri', pr:910, t:['el'], d:'Ceas bărbătesc Pladen cu design premium: carcasă argintie cu lunetă periată, cadran albastru texturat cu cifre clare și curea din silicon albastru, comodă și rezistentă.', x:['Carcasă argintie, lunetă periată','Cadran albastru texturat, afișaj dată','Curea din silicon albastru','Nou, în cutie']},
+  {id:'ceas-chronos-galben', n:'Ceas Chronos, cadran galben', c:'ceasuri', pr:750, t:['el','ea'], g:['ceas-chronos-galben-detaliu'], d:'Ceas Chronos stilat, cu cadran galben intens, indexuri argintii, afișaj pentru dată și brățară metalică. Un cadou potrivit pentru orice ocazie: zi de naștere, aniversare sau o surpriză specială.', x:['Mecanism quartz','Cadran galben, afișaj dată','Brățară metalică','Cutie cadou inclusă']},
+  {id:'ceas-casio-mtd-135d', n:'Ceas Casio MTD-135D-3AV, cadran verde', c:'ceasuri', pr:1630, t:['el'], d:'Casio MTD-135D-3AV, un ceas bărbătesc sportiv cu cadran verde texturat, lunetă verde din aluminiu și brățară din oțel inoxidabil. Indexuri mari, ușor de citit.', x:['Mecanism quartz, analog cu 3 ace','Afișaj dată','Carcasă și brățară din oțel inoxidabil, lunetă din aluminiu','Geam mineral']},
+  {id:'curea-ck', n:'Curea CK neagră, cataramă tip placă', c:'accesorii', pr:399, t:['el'], d:'Curea CK din piele neagră cu textură fină și cataramă tip placă, neagră cu inserție lucioasă și logo. Sobră și elegantă, merge la costum și la blugi.', x:['Piele neagră cu textură fină','Cataramă tip placă cu logo','Potrivită pentru ținute business și casual']}
 ];
 // variante: text simplu sau {n, pr, img}; prețul de bază = cel mai mic
 P.forEach(p => { if (p.v) { p.v = p.v.map(o => typeof o === 'string' ? {n:o} : o); const ps = p.v.map(o => o.pr).filter(Boolean); if (ps.length) { p.pr = Math.min(...ps); p.from = ps.some(x => x !== p.pr); } } });
@@ -479,6 +507,7 @@ const vOf = (p, vn) => p.v ? p.v.find(o => o.n === vn) : null;
 const priceOf = (p, vn) => (vOf(p, vn) || {}).pr || p.pr;
 const imgOf = (p, vn) => (vOf(p, vn) || {}).img || p.id;
 const dOf = (p, vn) => (vOf(p, vn) || {}).d || p.d;
+const prHTML = (p, vn) => { const o = vOf(p, vn) || {}, pr = priceOf(p, vn); return o.old ? `<s style="color:var(--mute);font-weight:400;font-size:.8em;margin-right:6px">${lei(o.old)}</s>${lei(pr)} <small style="display:inline-block;font-size:12px;font-weight:600;background:var(--g);color:#fff;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle">Economisești ${lei(o.old - pr)}</small>` : lei(pr); };
 
 // ---- Gift Box: calculul prețului ----
 // sub = suma prețurilor.
@@ -488,11 +517,36 @@ const dOf = (p, vn) => (vOf(p, vn) || {}).d || p.d;
 //   (în jur de 10% din sumă, ±25 lei; max 20% din sumă).
 // Prețul final se alege din interval, cu terminația cea mai „curată”:
 // …99, apoi …49, apoi …9, apoi …0/…5 (la egalitate, reducerea cea mai mică).
+// ---- Perechi cu preț de set ----
+// Dacă în același coș sau în aceeași cutie cadou sunt variantele a și b ale produsului,
+// fiecare pereche (1 a + 1 b) costă „price”. Ce rămâne peste perechi se plătește la preț normal.
+const PAIRS = [{ id: 'ceas-minimalist', a: 'Ceas Alb', b: 'Ceas Negru', price: 999, label: 'Discount set ceasuri' }];
+function pairDisc(list) {
+  const out = []; let amt = 0;
+  PAIRS.forEach(r => {
+    const p = byId(r.id); if (!p) return;
+    const qa = list.filter(i => i.id === r.id && i.v === r.a).reduce((s, i) => s + i.q, 0);
+    const qb = list.filter(i => i.id === r.id && i.v === r.b).reduce((s, i) => s + i.q, 0);
+    const n = Math.min(qa, qb), d = n * (priceOf(p, r.a) + priceOf(p, r.b) - r.price);
+    if (d > 0) { out.push({ label: r.label, amt: d, n, full: n * (priceOf(p, r.a) + priceOf(p, r.b)) }); amt += d; }
+  });
+  return { amt, out };
+}
 const GB_MIN = 3, GB_MIN2 = 2, GB_MAX = 5;
 function gbPrice(items) {
+  // Perechile cu preț de set (ex. ceas alb + negru = 999 lei) au prețul fix:
+  // nu intră în reducerea de Gift Box. Reducerea de cutie se calculează doar pe celelalte produse.
   const n = items.reduce((s, i) => s + i.q, 0);
-  const sub = items.reduce((s, i) => s + priceOf(byId(i.id), i.v) * i.q, 0);
-  if (n < GB_MIN2) return { n, sub, fin: sub, save: 0 };
+  const full = items.reduce((s, i) => s + priceOf(byId(i.id), i.v) * i.q, 0);
+  const pd = pairDisc(items), pair = pd.amt;
+  const pairedQ = pd.out.reduce((s, o) => s + 2 * o.n, 0), pairedFull = pd.out.reduce((s, o) => s + o.full, 0);
+  const r0 = gbTier(n - pairedQ, full - pairedFull);
+  const fin = pairedFull - pair + r0.fin;
+  return { n, full, pair, pairs: pd.out, sub: full - pair, fin, tier: r0.save, save: full - fin };
+}
+
+function gbTier(n, sub) {
+  if (n < GB_MIN2) return { fin: sub, save: 0 };
   let dMin, dMax;
   if (n >= GB_MAX) {
     const target = Math.min(300, Math.max(130, Math.round(sub * 0.10)));
@@ -503,12 +557,12 @@ function gbPrice(items) {
   const rank = x => x % 100 === 99 ? 4 : x % 50 === 49 ? 3 : x % 10 === 9 ? 2 : x % 5 === 0 ? 1 : 0;
   let fin = hi;
   for (let x = hi; x >= lo; x--) if (rank(x) > rank(fin)) fin = x;
-  return { n, sub, fin, save: sub - fin };
+  return { fin, save: sub - fin };
 }
 const isGB = i => Array.isArray(i.gb);
 const unitOf = i => isGB(i) ? gbPrice(i.gb).fin : priceOf(byId(i.id), i.v);
 const COLS = [
-  {f:'gift', n:'Gift Box', s:'Compune-ți cutia cadou', img:'gift-box-clasic', img2:''},
+  {f:'gift', n:'Gift Box', s:'Compune-ți cutia cadou', img:'gift-box-clasic', img2:'gift-ceas-bratara', pos2:'50% 55%'},
   {f:'bijuterii', n:'Bijuterii', s:'Inele, coliere, brățări', img:'bratara-bicolora', img2:'bratara-cristale', pos:'50% 72%'},
   {f:'ceasuri', n:'Ceasuri', s:'Digitale și analogice', img:'ceas-cadran-alb', img2:'ceas-digital-travertin'},
   {f:'accesorii', n:'Genți și accesorii', s:'Piele, genți, ochelari', img:'portofel-piele', img2:'ochelari-fara-rama'}
@@ -533,7 +587,7 @@ const save = () => { try { localStorage.setItem('accento-cos', JSON.stringify(ca
 
 
 // colecții
-$('#cols').innerHTML = COLS.map(c => `<button class="col" data-f="${c.f}"><span class="t"><span><h3>${c.n}</h3><small>${c.s}</small></span><span class="go"><span class="ar">${arrow}</span><em>${c.f === 'gift' ? 'Constructor' : (n => n + (n === 1 ? ' produs' : ' produse'))(P.filter(p => p.c === c.f).length)}</em></span></span><span class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy"${c.pos ? ` style="object-position:${c.pos}"` : ''}>${c.img2 ? `<img class="b" src="img/${c.img2}.jpg" alt="" loading="lazy">` : ''}</span></button>`).join('');
+$('#cols').innerHTML = COLS.map(c => `<button class="col" data-f="${c.f}"><span class="t"><span><h3>${c.n}</h3><small>${c.s}</small></span><span class="go"><span class="ar">${arrow}</span><em>${c.f === 'gift' ? 'Constructor' : (n => n + (n === 1 ? ' produs' : ' produse'))(P.filter(p => p.c === c.f).length)}</em></span></span><span class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy"${c.pos ? ` style="object-position:${c.pos}"` : ''}>${c.img2 ? `<img class="b" src="img/${c.img2}.jpg" alt="" loading="lazy"${c.pos2 ? ` style="object-position:${c.pos2}"` : ''}>` : ''}</span></button>`).join('');
 
 // idei
 $('#ideas').innerHTML = IDEAS.map(i => `<button class="idea" data-f="${i.k}"><h3>${i.n}</h3><p>${i.p}</p><span>Vezi propunerile →</span></button>`).join('');
@@ -583,7 +637,7 @@ function openP(id) {
       <button class="ib x" data-close aria-label="Închide"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <span class="cat">${CATS[cur.c]}</span>
       <h3 id="mName">${esc(cur.n)}</h3>
-      <span class="pr" id="mPr">${lei(priceOf(cur, vari))}</span>
+      <span class="pr" id="mPr">${prHTML(cur, vari)}</span>
       <p id="mD">${esc(dOf(cur, vari))}</p>
       <ul>${cur.x.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       ${cur.v ? `<div><b style="font-size:14px">${cur.vl || 'Culoare'}</b><div class="vars" style="margin-top:8px">${cur.v.map((o,i) => `<button class="chip" data-var="${esc(o.n)}" aria-pressed="${i===0}">${esc(o.n)}${o.pr ? ' · ' + lei(o.pr) : ''}</button>`).join('')}</div></div>` : ''}
@@ -591,6 +645,7 @@ function openP(id) {
         <span class="qty"><button data-q="-1" aria-label="Mai puțin">−</button><output id="mQty">1</output><button data-q="1" aria-label="Mai mult">+</button></span>
         <button class="btn" id="mAdd" style="flex:1">Adaugă în coș</button>
       </div>
+      ${cur.nt ? `<small style="color:var(--gt, var(--g));font-weight:600;font-size:13px">🎁 ${esc(cur.nt)}</small>` : ''}
     </div>`;
   m.classList.add('on'); $('#ov').classList.add('on'); document.body.style.overflow = 'hidden';
   m.querySelector('[data-close]').focus();
@@ -607,7 +662,9 @@ function add(id, n = 1, v = null) {
   if (it) it.q += n; else cart.push({id, q:n, v:vv});
   save(); badge(); toast('Adăugat în coș: ' + p.n);
 }
-const total = () => cart.reduce((s,i) => s + unitOf(i) * i.q, 0);
+const cartPairs = () => pairDisc(cart.filter(i => !isGB(i)));
+const total = () => cart.reduce((s,i) => s + unitOf(i) * i.q, 0) - cartPairs().amt;
+const pairRows = () => cartPairs().out.map(o => `<div class="tot" style="font-size:14px;color:var(--gt, var(--g))"><span>${esc(o.label)}</span><span>−${lei(o.amt)}</span></div>`).join('');
 const items = () => cart.reduce((s,i) => s + i.q, 0);
 function badge() { const b = $('#badge'), n = items(); b.hidden = !n; b.textContent = n; }
 let checkout = false, done = null;
@@ -641,7 +698,7 @@ function drawCart() {
       <input name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <span class="err" id="err" role="alert"></span>
     </form>`;
-    foot.innerHTML = `<div class="tot"><span>Total (${items()} buc.)</span><b>${lei(total())}</b></div>
+    foot.innerHTML = `${pairRows()}<div class="tot"><span>Total (${items()} buc.)</span><b>${lei(total())}</b></div>
       <button class="btn" type="submit" form="ord" id="sendBtn" style="justify-content:center">Trimite comanda</button>
       <button class="btn o" id="back" style="justify-content:center">Înapoi la coș</button>`;
     const f = $('#ord'); f.liv.onchange = () => { $('#adrL').style.display = f.liv.value.startsWith('Livrare') ? '' : 'none'; };
@@ -652,7 +709,7 @@ function drawCart() {
       <div><b>${esc(p.n)}</b><small>${i.v ? esc(i.v) + ' · ' : ''}${lei(priceOf(p, i.v))}</small><br><button class="rm" data-rm="${k}">Șterge</button></div>
       <span class="qty"><button data-cq="${k}" data-d="-1" aria-label="Mai puțin">−</button><output>${i.q}</output><button data-cq="${k}" data-d="1" aria-label="Mai mult">+</button></span>
     </div>`; }).join('');
-  foot.innerHTML = `<div class="tot"><span>Total</span><b>${lei(total())}</b></div>
+  foot.innerHTML = `${pairRows()}<div class="tot"><span>Total</span><b>${lei(total())}</b></div>
     <button class="btn" id="toCheckout" style="justify-content:center">Continuă comanda</button>
     <small style="color:var(--mute);text-align:center">Nu ai nevoie de cont. Confirmăm comanda telefonic.</small>`;
 }
@@ -667,7 +724,8 @@ async function submit(e) {
   if (v('tel').replace(/\D/g,'').length < 6) return showErr('Scrie un număr de telefon valid.', f.tel);
   if (curier && !v('adr')) return showErr('Scrie adresa de livrare.', f.adr);
   const d = new Date(), nr = 'AC-' + String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(Math.random()*900)+100);
-  const lines = cart.map(i => { if (isGB(i)) { const r = gbPrice(i.gb); return [`• Gift Box personalizat × ${i.q} — ${lei(r.fin * i.q)}`, ...i.gb.map(x => { const p = byId(x.id); return `   – ${p.n}${x.v ? ' (' + x.v + ')' : ''} × ${x.q} — ${lei(priceOf(p, x.v) * x.q)}`; }), r.save ? `   Preț inițial ${lei(r.sub)}, reducere set cadou −${lei(r.save)}` : ''].filter(Boolean).join('\n'); } const p = byId(i.id); return `• ${p.n}${i.v ? ' (' + i.v + ')' : ''} × ${i.q} — ${lei(priceOf(p, i.v) * i.q)}`; });
+  const lines = cart.map(i => { if (isGB(i)) { const r = gbPrice(i.gb); return [`• Gift Box personalizat × ${i.q} — ${lei(r.fin * i.q)}`, ...i.gb.map(x => { const p = byId(x.id); return `   – ${p.n}${x.v ? ' (' + x.v + ')' : ''} × ${x.q} — ${lei(priceOf(p, x.v) * x.q)}`; }), ...r.pairs.map(o => `   ${o.label} −${lei(o.amt)}`), r.tier ? `   Reducere Gift Box −${lei(r.tier)}` : '', r.save ? `   Preț inițial ${lei(r.full)}, economie totală −${lei(r.save)}` : ''].filter(Boolean).join('\n'); } const p = byId(i.id); return `• ${p.n}${i.v ? ' (' + i.v + ')' : ''} × ${i.q} — ${lei(priceOf(p, i.v) * i.q)}`; });
+  cartPairs().out.forEach(o => lines.push(`• ${o.label}: −${lei(o.amt)}`));
   const text = [`Comanda ${nr} – Accento`, '', ...lines, '', `Total: ${lei(total())}`, '', `Nume: ${v('nume')}`, `Telefon: ${v('tel')}`, `Livrare: ${v('liv')}`, curier ? `Adresa: ${v('adr')}` : '', v('obs') ? `Observații: ${v('obs')}` : ''].filter((l,i,a) => l || a[i-1]).join('\n').trim();
   let sent = false;
   if (ORDER_URL && !v('site_web')) {
@@ -715,7 +773,7 @@ function gbBox() {
     <div class="tiers">${[[2, '2 produse'], [3, '3 produse'], [5, '5+ produse']].map(([k, t]) => `<span class="${r.n >= k ? 'on' : ''}">${t}</span>`).join('')}</div>
     <p class="pmsg${r.save ? ' ok2' : ''}">${msg}</p>
     ${gb.length ? `<div class="bl">${gb.map((i, k) => { const p = byId(i.id); return `<div class="bi"><img src="img/${imgOf(p, i.v)}.jpg" alt=""><div><b>${esc(p.n)}</b>${p.v ? `<select data-gbv="${k}" aria-label="Variantă pentru ${esc(p.n)}">${p.v.map(o => `<option${o.n === i.v ? ' selected' : ''}>${esc(o.n)}</option>`).join('')}</select>` : ''}<small>${lei(priceOf(p, i.v))}</small></div><span class="qty"><button data-gbq="${k}" data-d="-1" aria-label="Mai puțin">−</button><output>${i.q}</output><button data-gbq="${k}" data-d="1" aria-label="Mai mult">+</button></span></div>`; }).join('')}</div>
-    <div class="sum">${r.save ? `<div><span>Preț inițial</span><s>${lei(r.sub)}</s></div><div class="sv"><span>Economisești</span><span>−${lei(r.save)}</span></div>` : `<div><span>Total produse</span><span>${lei(r.sub)}</span></div>`}<div class="fin"><span>Preț final Gift Box</span><b>${lei(r.fin)}</b></div></div>
+    <div class="sum">${r.save ? `<div><span>Preț inițial</span><s>${lei(r.full)}</s></div>${r.pairs.map(o => `<div class="sv"><span>${esc(o.label)}</span><span>−${lei(o.amt)}</span></div>`).join('')}${r.tier ? `<div class="sv"><span>Reducere Gift Box</span><span>−${lei(r.tier)}</span></div>` : ''}${r.pair && r.tier ? `<div class="sv"><span>Economisești în total</span><span>−${lei(r.save)}</span></div>` : ''}` : `<div><span>Total produse</span><span>${lei(r.full)}</span></div>`}<div class="fin"><span>Preț final Gift Box</span><b>${lei(r.fin)}</b></div></div>
     <button class="btn" id="gbAdd" style="justify-content:center">Adaugă Gift Box-ul în coș</button>
     <button class="rm" id="gbClear">Golește cutia</button>` : ''}`;
 }
@@ -750,7 +808,7 @@ document.addEventListener('click', e => {
   if (t.dataset.f === 'gift') { $('#gift-box').scrollIntoView(); return; }
   if (t.dataset.f) return setFilter(t.dataset.f, true);
   if (t.dataset.th) { $('#mImg').src = 'img/' + t.dataset.th + '.jpg'; t.parentNode.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
-  if (t.dataset.var) { vari = t.dataset.var; t.parentNode.querySelectorAll('[data-var]').forEach(b => b.setAttribute('aria-pressed', b === t)); $('#mPr').textContent = lei(priceOf(cur, vari)); $('#mImg').src = 'img/' + imgOf(cur, vari) + '.jpg'; $('#mD').textContent = dOf(cur, vari); return; }
+  if (t.dataset.var) { vari = t.dataset.var; t.parentNode.querySelectorAll('[data-var]').forEach(b => b.setAttribute('aria-pressed', b === t)); $('#mPr').innerHTML = prHTML(cur, vari); $('#mImg').src = 'img/' + imgOf(cur, vari) + '.jpg'; $('#mD').textContent = dOf(cur, vari); return; }
   if (t.dataset.q) { qty = Math.max(1, qty + +t.dataset.q); $('#mQty').textContent = qty; return; }
   if (t.id === 'mAdd') { add(cur.id, qty, vari); closeAll(); return; }
   if (t.dataset.cq) { const i = cart[+t.dataset.cq]; i.q = Math.max(1, i.q + +t.dataset.d); save(); badge(); drawCart(); return; }
@@ -815,6 +873,7 @@ hv.load();
 // bandă cu produse
 const MQ = P.map(p => `<button class="mi2" data-open="${p.id}"><img src="img/${p.id}.jpg" alt="" loading="lazy"><span><b>${esc(p.n)}</b><small>${p.from ? 'de la ' : ''}${lei(p.pr)}</small></span></button>`).join('');
 $('#mq').innerHTML = MQ + MQ.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
+$('#mq').style.animationDuration = Math.round(P.length * 3.1) + 's'; // viteză constantă, oricâte produse sunt
 
 // animații
 const hdr = document.querySelector('header');
