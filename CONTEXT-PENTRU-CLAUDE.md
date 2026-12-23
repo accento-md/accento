@@ -28,8 +28,7 @@ Te rog să păstrezi designul și funcțiile existente și să modifici doar ce 
   - 3–4 produse: 100–130 lei
   - 5 sau mai multe: 130–300 lei
   - Prețul final se rotunjește „frumos” (terminații 99, 49, 9, apoi 0 sau 5).
-- Pagina Acasă (hero): textul în stânga, slideshow cu 6 poze în dreapta (img/hero-1…6.jpg) și o bandă cu produse care derulează.
-  Există un loc pentru un video la img/video-produse.mp4, care încă lipsește.
+- Pagina Acasă (hero): textul în stânga, 6 videouri în dreapta (detalii mai jos) și o bandă cu produse care derulează.
 - Mod întunecat: butonul lună/soare, iar alegerea se salvează în 'accento-mode'. Implicit urmează setarea telefonului.
 - Culori: fundal #FAF6F0, carduri #F2ECE3, text #232623, butoane #17462E. Titlurile sunt cu font serif.
 - Contact: telefon +37360563990, Instagram accento.md (cu cod QR în img/qr-instagram.svg), email accento.md@gmail.com.
@@ -43,6 +42,17 @@ Te rog să păstrezi designul și funcțiile existente și să modifici doar ce 
   Meniul „Sortare” are și „Buget”: Sub 499 / 699 / 999 / 1499 lei (PRICES, include prețul limită). Butonul rapid „Sub 499 lei” e în rândul de filtre.
   Bara de filtre rămâne fixată sus la derulare; pe telefon filtrele sunt pe un rând glisabil.
 - Pagina Acasă: 6 videouri (img/hero-1…6.mp4, poster img/hero-poster.jpg) rulează pe rând cu crossfade.
+
+- Link direct la produs: …/accento/#id-produs deschide fereastra produsului (la deschidere adresa primește #id, la închidere se curăță).
+  În fereastră: „Distribuie” pe telefon (meniul de partajare), „Copiază linkul” pe calculator. În previzualizare se folosește SITE_URL.
+- Fereastra produsului are „Poate îți place și”: 4 produse din aceeași categorie, același public (el/ea), preț apropiat.
+- Secțiunea „Livrare și plată” (#livrare, link în meniu): Chișinău 1–2 zile (curier sau ridicare), restul țării 1–2 zile rutieră / 3–4 zile poștă,
+  plata numerar la primire, costul livrării se comunică la telefon. Același rezumat apare sub „Livrare” în formularul de comandă.
+- Buton flotant „Scrie-ne” (dreapta jos) → https://ig.me/m/accento.md (mesaj direct pe Instagram).
+- Cadou la comandă (PROMO): de la 799 lei pix elegant + 2 rezerve, de la 1199 lei pix negru + notebook + rezervă.
+  Coșul arată cât mai trebuie adăugat (bară de progres); cadoul apare ca rând în comandă (Sheets/Telegram). PROMO = [] sau PROMO_PANA o oprește.
+- Etichete pe carduri: „Set” automat (produse cu variantă „Set…”), „Nou” pentru lista NOU până la NOU_PANA (2027-01-31).
+- Previzualizarea linkului (og:image): img/og-accento.jpg, 1200×630, titlul „Accento – cadouri și accesorii”.
 
 ## Reguli
 - Mărcile producătorilor de ceasuri (Casio, Pagani Design, Poedagar, Dearno, Benyar, Pladen, Tomi, Fairwhale) se pot scrie. Pentru Calvin Klein se scrie doar „CK”, iar colierul cu logo Lacoste apare ca „Colier luxos”.

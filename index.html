@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accento – cadouri și accesorii</title>
+<meta name="description" content="Ceasuri, bijuterii, curele și seturi cadou. Compune-ți propriul Gift Box.">
+<meta name="theme-color" content="#FAF6F0">
+<!-- previzualizarea linkului (Instagram, Messenger, Telegram, Viber, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Accento">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Accento – cadouri și accesorii">
+<meta property="og:description" content="Ceasuri, bijuterii, curele și seturi cadou. Compune-ți propriul Gift Box.">
+<meta property="og:url" content="https://accento-md.github.io/accento/">
+<meta property="og:image" content="https://accento-md.github.io/accento/img/og-accento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Accento – ochelari, ceasuri și bijuterii, cadouri și accesorii">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Site catalog în limba română pentru un magazin de cadouri și accesorii: bijuterii, ceasuri, genți, ochelari și gift box-uri. Vizitatorul răsfoiește colecțiile, filtrează produsele, deschide detaliile, adaugă în coș și trimite un formular simplu de comandă, fără cont. Aspect editorial luminos, crem și bej, cu titluri serif și butoane verde închis, ca un magazin online de cadouri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +67,7 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
       <a href="#colectii">Colecții</a>
       <a href="#gift-box">Gift Box</a>
       <a href="#idei">Idei</a>
+      <a href="#livrare">Livrare</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
@@ -320,6 +335,29 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 </section>
 
 <style>
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.lv article{background:var(--card);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:10px}
+.lv .li{width:46px;height:46px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--gt)}
+.lv .li svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lv h3{font-size:26px}.lv p{margin:0;color:var(--mute);font-size:15px}.lv p b{color:var(--ink);font-weight:600}
+.lvn{margin:22px 0 0;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:900px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lv{grid-template-columns:1fr;gap:12px}.lv article{flex-direction:row;align-items:flex-start;gap:16px;padding:18px}.lv .li{flex:none}.lv h3{font-size:23px;margin-bottom:2px}}
+</style>
+<section class="sec" id="livrare">
+  <div class="wrap">
+    <div class="sh"><h2>Livrare și plată</h2><span class="rule"></span></div>
+    <div class="lv">
+      <article><span class="li"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Chișinău</h3><p>Livrare prin curier în <b>1–2 zile</b>. Poți alege și ridicarea personală, stabilim locul la telefon.</p></div></article>
+      <article><span class="li"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><h3>În toată Moldova</h3><p><b>1–2 zile</b> prin rutieră sau <b>3–4 zile</b> prin poștă, cum îți este mai comod.</p></div></article>
+      <article><span class="li"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg></span><div><h3>Plata la primire</h3><p>Plătești <b>numerar la primire</b>, după ce vezi produsul. Fără plată online.</p></div></article>
+      <article><span class="li"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span><div><h3>Comandă simplă</h3><p>Adaugi produsele în coș, lași numele și telefonul. <b>Te sunăm</b> și confirmăm comanda, fără cont.</p></div></article>
+    </div>
+    <p class="lvn">Costul livrării depinde de localitate și ți-l spunem când te sunăm pentru confirmare.</p>
+  </div>
+</section>
+
+<style>
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .ct h2{font-size:clamp(36px,5vw,56px);margin-bottom:18px}.ct p{color:var(--mute);max-width:32em}
 .cl{display:grid;gap:14px;margin:0;padding:0;list-style:none}
@@ -349,7 +387,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color
         <img src="img/qr-instagram.svg" alt="Cod QR care deschide pagina de Instagram accento.md" width="330" height="330" loading="lazy">
         <div>
           <h3>Urmărește-ne pe Instagram</h3>
-          <p>Scanează codul cu camera telefonului sau apasă pe buton: noutăți, gift box-uri noi și produse sosite recent.</p>
+          <p>Scanează codul cu camera telefonului sau apasă pe buton: noutățile accento.md, gift box-uri noi și produse sosite recent.</p>
           <a class="btn" href="https://www.instagram.com/accento.md/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@accento.md</a>
         </div>
       </div>
@@ -401,6 +439,35 @@ form.ord textarea{min-height:84px;resize:vertical}
 .ok pre{white-space:pre-wrap;font:13px/1.5 Manrope,sans-serif;margin:0;color:var(--mute)}
 .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* buton flotant „Scrie-ne” */
+.fab{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:999px;background:var(--g);color:var(--on);font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .25s,opacity .3s,filter .25s;animation:fade .5s 1.2s backwards}
+.fab svg{width:24px;height:24px;flex:none}.fab:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.ov.on ~ .fab{opacity:0;pointer-events:none;transform:translateY(10px)}
+@media(max-width:700px){.fab{width:54px;padding:0;justify-content:center;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* etichete pe carduri */
+.p .bd{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.p .bd b{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.p .bd .nou{background:var(--ink);color:var(--bg)}.p .bd .set{background:var(--g);color:var(--on)}
+@media(max-width:700px){.p .bd{right:8px;top:8px;gap:4px}.p .bd b{font-size:10.5px;padding:3px 8px}.p .im:has(.bd) .tag{display:none}}
+/* distribuie */
+.shr{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:6px 0;color:var(--gt);font-weight:600;font-size:14px;cursor:pointer}
+.shr svg{width:18px;height:18px}.shr:hover{text-decoration:underline}
+/* poate îți place și */
+.rel{grid-column:1/-1;padding:6px clamp(22px,3.5vw,40px) clamp(22px,3vw,34px);border-top:1px solid var(--line)}
+.rel h4{margin:18px 0 14px;font:600 26px/1.1 "Cormorant Garamond",Georgia,serif}
+.rel .rl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rel button{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.rel img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--card);transition:transform .4s}
+.rel button:hover img{transform:scale(1.03)}
+.rel b{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel small{color:var(--mute);font-size:13px;font-weight:600}
+@media(max-width:760px){.rel .rl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -22px;padding-left:22px;padding-right:22px;scroll-padding:0 22px}.rel button{scroll-snap-align:start}}
+/* cadou la comandă (pix) */
+.cpromo{background:var(--card);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;display:grid;gap:8px}
+.cpromo b{font-weight:700}
+.cpromo .pb{height:6px;border-radius:6px;background:color-mix(in srgb,var(--g) 18%,transparent);overflow:hidden}
+.cpromo .pb i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .4s}
+.fhint{font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.4}
 </style>
 <style>
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -437,6 +504,7 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -22px rgba(35,
   <div class="df" id="dFoot"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
+<a class="fab" id="fab" href="https://ig.me/m/accento.md" target="_blank" rel="noopener" aria-label="Scrie-ne pe Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.9 0-8.5 3.5-8.5 8 0 2.4 1 4.5 2.7 6v3l3-1.6c.9.3 1.8.4 2.8.4 4.9 0 8.5-3.5 8.5-8s-3.6-8-8.5-8Z"/><path d="m7.5 13.5 3-3 2.5 2 3.5-3"/></svg><span>Scrie-ne</span></a>
 
 <script>
 {
@@ -446,6 +514,29 @@ const CONTACT = { telefon: '+37360563990', instagram: 'accento.md', email: 'acce
 // Adresa scriptului Google (Web app) care primește comenzile în Google Sheets și trimite notificarea pe Telegram.
 // Lipește între ghilimele linkul care se termină cu /exec. Dacă rămâne gol, clientul primește doar rezumatul de copiat.
 const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxr29pv-2OOULcSwfytwLmGGYQnrBtc7ihlnO72HUvpvGSjL0UfbsFi6MUKFzI8S2F7/exec';
+
+// Adresa publică a site-ului (pentru „Distribuie” când pagina e deschisă în previzualizare).
+// Pe site-ul real se folosește automat adresa din bara browserului.
+const SITE_URL = 'https://accento-md.github.io/accento/';
+
+// Cadou la comandă: dacă totalul coșului ajunge la „de”, clientul primește cadoul „n” (se ia pragul cel mai mare atins).
+// Ca să oprești promoția: const PROMO = [];  Sau pune o dată în PROMO_PANA (ex. '2027-01-31') și dispare singură după ea.
+const PROMO = [
+  { de: 799, n: 'pix elegant + 2 rezerve' },
+  { de: 1199, n: 'pix negru + notebook + rezervă' }
+];
+const PROMO_PANA = '';
+
+// Eticheta „Nou” pe carduri: produsele de mai jos, până la data NOU_PANA (după ea eticheta dispare singură).
+// Eticheta „Set” apare automat la produsele care au o variantă „Set…”.
+const NOU = ['ceas-minimalist','set-cristale-patrate','set-flori-cristale','set-insertii-marmorate',
+  'ceas-tomi-mecanism-vizibil','ceas-pagani-cadran-verde','ceas-poedagar-cifre-arabe','ceas-dearno-dreptunghiular-albastru',
+  'ceas-poedagar-auriu','ceas-poedagar-negru','ceas-dearno-albastru-degrade','ceas-dearno-argintiu-carouri',
+  'ceas-fairwhale-sport','ceas-benyar-automatic','ceas-pagani-alb-texturat','ceas-benyar-cronograf-verde',
+  'ceas-benyar-cronograf-albastru','ceas-casio-a168wa','ceas-casio-gshock-verde','ceas-casio-mtp-1381',
+  'ceas-casio-aq230-alb','ceas-casio-aq230-piersica','ceas-who-cares','ceas-pladen-maro','ceas-pladen-albastru',
+  'ceas-chronos-galben','ceas-casio-mtd-135d'];
+const NOU_PANA = '2027-01-31';
 
 const CATS = {
   bijuterii: 'Bijuterii', ceasuri: 'Ceasuri', accesorii: 'Genți și accesorii', casa: 'Pentru casă'
@@ -604,6 +695,10 @@ const $ = s => document.querySelector(s);
 const lei = v => v.toLocaleString('ro-RO') + ' lei';
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const byId = id => P.find(p => p.id === id);
+const d0 = new Date(), TODAY = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0') + '-' + String(d0.getDate()).padStart(2, '0');
+const isNew = p => NOU.includes(p.id) && (!NOU_PANA || TODAY <= NOU_PANA);
+const isSet = p => !!(p.v && p.v.some(o => /^set\b/i.test(o.n)));
+const badges = p => { const b = [isNew(p) && '<b class="nou">Nou</b>', isSet(p) && '<b class="set">Set</b>'].filter(Boolean).join(''); return b ? `<span class="bd">${b}</span>` : ''; };
 const arrow = '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
 const plus = '<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 
@@ -656,7 +751,7 @@ function match(p) {
 }
 const card = (p, i) => `
     <button class="p" data-open="${p.id}" style="--i:${i}">
-      <span class="im"><img src="img/${p.id}.jpg" alt="${esc(p.n)}" loading="lazy"><span class="tag">${CATS[p.c]}</span></span>
+      <span class="im"><img src="img/${p.id}.jpg" alt="${esc(p.n)}" loading="lazy"><span class="tag">${CATS[p.c]}</span>${badges(p)}</span>
       <h3>${esc(p.n)}</h3>
       <span class="row"><span class="pr">${p.from ? 'de la ' : ''}${lei(p.pr)}</span><span class="add" data-add="${p.id}" aria-label="Adaugă în coș">${plus}</span></span>
     </button>`;
@@ -709,14 +804,56 @@ function openP(id) {
         <button class="btn" id="mAdd" style="flex:1">Adaugă în coș</button>
       </div>
       ${cur.nt ? `<small style="color:var(--gt, var(--g));font-weight:600;font-size:13px">🎁 ${esc(cur.nt)}</small>` : ''}
-    </div>`;
+      <button class="shr" id="mShare">${CAN_SHARE
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>Distribuie'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Copiază linkul'}</button>
+    </div>
+    <div class="rel"><h4>Poate îți place și</h4><div class="rl">${related(cur).map(o => `<button data-open="${o.id}"><img src="img/${o.id}.jpg" alt="" loading="lazy"><b>${esc(o.n)}</b><small>${o.from ? 'de la ' : ''}${lei(o.pr)}</small></button>`).join('')}</div></div>`;
   m.classList.add('on'); $('#ov').classList.add('on'); document.body.style.overflow = 'hidden';
+  m.scrollTop = 0; setHash(cur.id);
   m.querySelector('[data-close]').focus();
 }
 function closeAll() {
+  if ($('#modal').classList.contains('on')) setHash('');
   $('#modal').classList.remove('on'); $('#drawer').classList.remove('on'); $('#ov').classList.remove('on');
   document.body.style.overflow = ''; checkout = false; done = null;
 }
+// produse asemănătoare: aceeași categorie, același public (el/ea), preț apropiat
+function related(p, n = 4) {
+  const sc = o => (o.t.some(t => p.t.includes(t)) ? 0 : 1) + Math.abs(Math.log(o.pr / p.pr));
+  let r = P.filter(o => o.id !== p.id && o.c === p.c).sort((a, b) => sc(a) - sc(b)).slice(0, n);
+  if (r.length < n) r = r.concat(featFirst(P.filter(o => o.id !== p.id && !r.includes(o))).slice(0, n - r.length));
+  return r;
+}
+
+// ---- Link direct la produs (…/accento/#id-produs) și „Distribuie” ----
+const IN_FRAME = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+const CAN_SHARE = !!navigator.share && matchMedia('(pointer: coarse)').matches;
+const pageURL = () => (IN_FRAME || !/^https?:$/.test(location.protocol)) ? SITE_URL : location.origin + location.pathname;
+function setHash(id) {
+  if (!id && !byId(decodeURIComponent(location.hash.slice(1)))) return;
+  try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {}
+}
+function copyText(s) {
+  const fb = () => {
+    const a = document.activeElement, ta = document.createElement('textarea');
+    ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); if (a) a.focus(); return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s).then(() => true, () => fb());
+  return Promise.resolve(fb());
+}
+async function shareP(p) {
+  const url = pageURL() + '#' + p.id;
+  if (CAN_SHARE) {
+    try { await navigator.share({ title: p.n + ' – Accento', text: p.n + ' · ' + (p.from ? 'de la ' : '') + lei(p.pr), url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  toast(await copyText(url) ? 'Linkul produsului a fost copiat' : url);
+}
+function openFromHash() { const id = decodeURIComponent(location.hash.slice(1)); if (byId(id)) openP(id); }
 
 // coș
 function add(id, n = 1, v = null) {
@@ -729,6 +866,21 @@ const cartPairs = () => pairDisc(cart.filter(i => !isGB(i)));
 const total = () => cart.reduce((s,i) => s + unitOf(i) * i.q, 0) - cartPairs().amt;
 const pairRows = () => cartPairs().out.map(o => `<div class="tot" style="font-size:14px;color:var(--gt, var(--g))"><span>${esc(o.label)}</span><span>−${lei(o.amt)}</span></div>`).join('');
 const items = () => cart.reduce((s,i) => s + i.q, 0);
+// cadou la comandă (pix): pragul cel mai mare atins și următorul prag
+const promoOn = () => PROMO.length > 0 && (!PROMO_PANA || TODAY <= PROMO_PANA);
+function promoState() {
+  if (!promoOn()) return null;
+  const tot = total(), tiers = [...PROMO].sort((a, b) => a.de - b.de);
+  return { tot, got: tiers.filter(x => tot >= x.de).pop() || null, next: tiers.find(x => tot < x.de) || null };
+}
+function promoHTML() {
+  const st = promoState(); if (!st) return '';
+  const { tot, got, next } = st;
+  const left = next ? (next.de - tot === 1 ? '1 leu' : lei(next.de - tot)) : '';
+  const msg = !got ? `Mai adaugă <b>${left}</b> și primești cadou: <b>${esc(next.n)}</b>.`
+    : `🎁 Primești cadou: <b>${esc(got.n)}</b>.` + (next ? `<br>Mai adaugă ${left} și primești: <b>${esc(next.n)}</b>.` : '');
+  return `<div class="cpromo"><span>${msg}</span>${next ? `<span class="pb"><i style="width:${Math.min(100, Math.round(tot / next.de * 100))}%"></i></span>` : ''}</div>`;
+}
 function badge() { const b = $('#badge'), n = items(); b.hidden = !n; b.textContent = n; }
 let checkout = false, done = null;
 function drawCart() {
@@ -755,13 +907,13 @@ function drawCart() {
     body.innerHTML = `<form class="ord" id="ord" novalidate>
       <label>Nume și prenume<input name="nume" autocomplete="name" required></label>
       <label>Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="Ex.: 069 123 456" required></label>
-      <label>Livrare<select name="liv"><option>Livrare prin curier</option><option>Ridicare personală</option></select></label>
+      <label>Livrare<select name="liv"><option>Livrare prin curier</option><option>Ridicare personală</option></select><span class="fhint">Chișinău: 1–2 zile · restul țării: 1–2 zile prin rutieră sau 3–4 zile prin poștă. Plata numerar la primire.</span></label>
       <label id="adrL">Adresa de livrare<input name="adr" autocomplete="street-address" placeholder="Localitate, stradă, nr."></label>
       <label>Observații <span class="opt">(opțional)</span><textarea name="obs" placeholder="Mărime inel, mesaj pe felicitare, „gift box”…"></textarea></label>
       <input name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <span class="err" id="err" role="alert"></span>
     </form>`;
-    foot.innerHTML = `${pairRows()}<div class="tot"><span>Total (${items()} buc.)</span><b>${lei(total())}</b></div>
+    foot.innerHTML = `${promoHTML()}${pairRows()}<div class="tot"><span>Total (${items()} buc.)</span><b>${lei(total())}</b></div>
       <button class="btn" type="submit" form="ord" id="sendBtn" style="justify-content:center">Trimite comanda</button>
       <button class="btn o" id="back" style="justify-content:center">Înapoi la coș</button>`;
     const f = $('#ord'); f.liv.onchange = () => { $('#adrL').style.display = f.liv.value.startsWith('Livrare') ? '' : 'none'; };
@@ -772,9 +924,9 @@ function drawCart() {
       <div><b>${esc(p.n)}</b><small>${i.v ? esc(i.v) + ' · ' : ''}${lei(priceOf(p, i.v))}</small><br><button class="rm" data-rm="${k}">Șterge</button></div>
       <span class="qty"><button data-cq="${k}" data-d="-1" aria-label="Mai puțin">−</button><output>${i.q}</output><button data-cq="${k}" data-d="1" aria-label="Mai mult">+</button></span>
     </div>`; }).join('');
-  foot.innerHTML = `${pairRows()}<div class="tot"><span>Total</span><b>${lei(total())}</b></div>
+  foot.innerHTML = `${promoHTML()}${pairRows()}<div class="tot"><span>Total</span><b>${lei(total())}</b></div>
     <button class="btn" id="toCheckout" style="justify-content:center">Continuă comanda</button>
-    <small style="color:var(--mute);text-align:center">Nu ai nevoie de cont. Confirmăm comanda telefonic.</small>`;
+    <small style="color:var(--mute);text-align:center">Nu ai nevoie de cont. Plata la primire, confirmăm comanda telefonic.</small>`;
 }
 function openCart() { drawCart(); $('#drawer').classList.add('on'); $('#ov').classList.add('on'); document.body.style.overflow = 'hidden'; $('#dClose').focus(); }
 let sending = false;
@@ -789,6 +941,7 @@ async function submit(e) {
   const d = new Date(), nr = 'AC-' + String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(Math.random()*900)+100);
   const lines = cart.map(i => { if (isGB(i)) { const r = gbPrice(i.gb); return [`• Gift Box personalizat × ${i.q} — ${lei(r.fin * i.q)}`, ...i.gb.map(x => { const p = byId(x.id); return `   – ${p.n}${x.v ? ' (' + x.v + ')' : ''} × ${x.q} — ${lei(priceOf(p, x.v) * x.q)}`; }), ...r.pairs.map(o => `   ${o.label} −${lei(o.amt)}`), r.tier ? `   Reducere Gift Box −${lei(r.tier)}` : '', r.save ? `   Preț inițial ${lei(r.full)}, economie totală −${lei(r.save)}` : ''].filter(Boolean).join('\n'); } const p = byId(i.id); return `• ${p.n}${i.v ? ' (' + i.v + ')' : ''} × ${i.q} — ${lei(priceOf(p, i.v) * i.q)}`; });
   cartPairs().out.forEach(o => lines.push(`• ${o.label}: −${lei(o.amt)}`));
+  const gift = (promoState() || {}).got; if (gift) lines.push(`• Cadou la comandă: ${gift.n} — gratuit`);
   const text = [`Comanda ${nr} – Accento`, '', ...lines, '', `Total: ${lei(total())}`, '', `Nume: ${v('nume')}`, `Telefon: ${v('tel')}`, `Livrare: ${v('liv')}`, curier ? `Adresa: ${v('adr')}` : '', v('obs') ? `Observații: ${v('obs')}` : ''].filter((l,i,a) => l || a[i-1]).join('\n').trim();
   let sent = false;
   if (ORDER_URL && !v('site_web')) {
@@ -876,6 +1029,7 @@ document.addEventListener('click', e => {
   if (t.dataset.var) { vari = t.dataset.var; t.parentNode.querySelectorAll('[data-var]').forEach(b => b.setAttribute('aria-pressed', b === t)); $('#mPr').innerHTML = prHTML(cur, vari); $('#mImg').src = 'img/' + imgOf(cur, vari) + '.jpg'; $('#mD').textContent = dOf(cur, vari); return; }
   if (t.dataset.q) { qty = Math.max(1, qty + +t.dataset.q); $('#mQty').textContent = qty; return; }
   if (t.id === 'mAdd') { add(cur.id, qty, vari); closeAll(); return; }
+  if (t.id === 'mShare') { shareP(cur); return; }
   if (t.dataset.cq) { const i = cart[+t.dataset.cq]; i.q = Math.max(1, i.q + +t.dataset.d); save(); badge(); drawCart(); return; }
   if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); save(); badge(); drawCart(); return; }
   if (t.id === 'toCheckout') { checkout = true; drawCart(); return; }
@@ -893,6 +1047,8 @@ document.addEventListener('change', e => { if (e.target.id === 'sort') { sort = 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { sortMenu(false); closeAll(); } });
 
 render(); badge(); gbList(); gbBox();
+openFromHash();
+addEventListener('hashchange', openFromHash);
 
 // ---- Mod zi / noapte ----
 const MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>';
@@ -976,7 +1132,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const el = en.target; el.classList.add('in'); io.unobserve(el);
       setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1500);
     }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
-    ['.sh', '.col', '.idea', '.box', '.ct > div', '.cl li', 'footer .ft'].forEach(sel =>
+    ['.sh', '.col', '.idea', '.box', '.lv article', '.ct > div', '.cl li', 'footer .ft'].forEach(sel =>
       document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); }));
   }
 }
