@@ -169,7 +169,9 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 </section>
 
 <style>
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}
+.bar{display:flex;align-items:center;gap:10px;margin:-10px 0 16px;padding:10px 0;position:sticky;top:76px;z-index:12;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;flex:1}
+.chips .chip{padding:0 16px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--on)}
 .srt{position:relative;margin-left:auto}
@@ -177,6 +179,8 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 .srtb:hover{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
 .srtb small{color:var(--mute);font-size:14px;font-weight:400}
 .srtb .ico{width:18px;height:18px;transition:transform .25s}
+.srtb .fi{display:none}
+.srtm .sep{padding:12px 14px 4px;font-size:13px;color:var(--mute);font-weight:600;border-top:1px solid var(--line);margin-top:6px}
 .srtb[aria-expanded=true] .ico{transform:rotate(180deg)}
 .srtm{position:absolute;right:0;top:calc(100% + 8px);z-index:15;min-width:230px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);animation:pop .25s cubic-bezier(.2,.7,.2,1) both}
 .srtm[hidden]{display:none}
@@ -197,6 +201,29 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 .p .add{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .p:hover .add{background:var(--g);border-color:var(--g);color:var(--on)}
 .empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:20px}
+.more{display:flex;justify-content:center;margin-top:34px}.more[hidden]{display:none}
+.more .btn small{font-weight:400;opacity:.75}
+/* telefon: filtre pe un singur rând, glisabil; produse câte 2 pe rând, carduri compacte */
+@media(max-width:700px){
+  .bar{gap:8px;margin-left:calc(-1 * clamp(16px,4vw,40px));margin-right:calc(-1 * clamp(16px,4vw,40px));padding:8px clamp(16px,4vw,40px)}
+  .chips{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:40px;padding:0 14px;font-size:14px}
+  .srt{margin-left:0;flex:none}
+  .srtb{min-height:40px;width:44px;padding:0;justify-content:center;position:relative}
+  .srtb small,.srtb #sortL,.srtb .ico:not(.fi){display:none}
+  .srtb .fi{display:block}
+  .srtb.on::after{content:"";position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--g)}
+  .srtm{max-height:min(70dvh,480px);overflow:auto}
+  .note{margin:0 0 16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .p{gap:8px}
+  .p .im{aspect-ratio:1/1;border-radius:16px}
+  .p .tag{left:8px;top:8px;font-size:11px;padding:3px 9px}
+  .p h3{font-size:15.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+  .p .pr{font-size:14.5px}
+  .p .add{width:40px;height:40px}
+}
 </style>
 <section class="sec" id="catalog" style="padding-top:28px">
   <div class="wrap">
@@ -204,6 +231,7 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
     <div class="bar" id="bar"></div>
     <p class="note">Prețurile afișate sunt orientative.</p>
     <div class="grid" id="grid"></div>
+    <div class="more" id="moreW" hidden><button class="btn ol" id="more">Arată mai multe <small id="moreN"></small></button></div>
   </div>
 </section>
 
@@ -568,7 +596,7 @@ const COLS = [
 const IDEAS = [
   {k:'el', n:'Pentru el', p:'Ceasuri, curele, portofele și brățări masculine.'},
   {k:'ea', n:'Pentru ea', p:'Coliere fine, inele, brățări și genți.'},
-  {k:'sub400', n:'Sub 400 lei', p:'Atenții mici care fac o impresie mare.'},
+  {k:'sub499', n:'Sub 499 lei', p:'Atenții mici care fac o impresie mare.'},
   {k:'casa', n:'Pentru casă', p:'Obiecte frumoase pentru masă și oaspeți.'}
 ];
 
@@ -592,9 +620,25 @@ $('#ideas').innerHTML = IDEAS.map(i => `<button class="idea" data-f="${i.k}"><h3
 
 // filtre
 const SORTS = [['rec','Recomandate'], ['asc','Preț crescător'], ['desc','Preț descrescător']];
-const FL = [['toate','Toate'], ...Object.entries(CATS), ['el','Pentru el'], ['ea','Pentru ea'], ['sub400','Sub 400 lei']];
-$('#bar').innerHTML = FL.map(([k,n]) => `<button class="chip" data-chip="${k}" aria-pressed="false">${n}</button>`).join('') +
-  `<div class="srt"><button class="srtb" id="sort" aria-haspopup="listbox" aria-expanded="false" aria-label="Sortare"><small>Sortare:</small><span id="sortL">Recomandate</span><svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><ul class="srtm" id="sortM" role="listbox" aria-label="Sortare" hidden>${SORTS.map(([k, n]) => `<li><button role="option" data-sort="${k}" aria-selected="${k === 'rec'}">${n}<svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button></li>`).join('')}</ul></div>`;
+// buget (în meniul „Sortare”); „Sub X lei” include și prețul X
+const PRICES = [['all','Orice preț'], ['499','Sub 499 lei'], ['699','Sub 699 lei'], ['999','Sub 999 lei'], ['1499','Sub 1499 lei']];
+const FL = [['toate','Toate'], ...Object.entries(CATS), ['el','Pentru el'], ['ea','Pentru ea'], ['sub499','Sub 499 lei']];
+// primele produse afișate la „Recomandate” (restul urmează în ordinea din catalog)
+const FEAT = ['ceas-minimalist','set-cristale-patrate','ceas-pagani-cadran-verde','set-inele-gotice','decantor-bombat-rotative','ochelari-fara-rama',
+  'ceas-casio-gshock-verde','bratara-tenis-alb-negru','set-flori-cristale','geanta-crossbody-mica','ceas-who-cares','inel-minimalist',
+  'set-decantor','curea-ck','ceas-clasic-zimtat','set-figaro'];
+const PAGE0 = 16, PAGE = 20;            // câte produse apar la început / la fiecare „Arată mai multe”
+let price = 'all', shown = PAGE0;
+const tick = '<svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+$('#bar').innerHTML = `<div class="chips">${FL.map(([k,n]) => `<button class="chip" data-chip="${k}" aria-pressed="false">${n}</button>`).join('')}</div>` +
+  `<div class="srt"><button class="srtb" id="sort" aria-haspopup="listbox" aria-expanded="false" aria-label="Sortare și buget"><small>Sortare:</small><span id="sortL">Recomandate</span><svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><svg class="ico fi" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><ul class="srtm" id="sortM" role="listbox" aria-label="Sortare și buget" hidden>${SORTS.map(([k, n]) => `<li><button role="option" data-sort="${k}" aria-selected="${k === 'rec'}">${n}${tick}</button></li>`).join('')}<li class="sep" role="presentation">Buget</li>${PRICES.map(([k, n]) => `<li><button role="option" data-price="${k}" aria-selected="${k === 'all'}">${n}${tick}</button></li>`).join('')}</ul></div>`;
+function sortLabel() {
+  const sn = SORTS.find(x => x[0] === sort)[1], pn = PRICES.find(x => x[0] === price)[1];
+  $('#sortL').textContent = sn + (price !== 'all' ? ' · ' + pn : '');
+  $('#sort').classList.toggle('on', sort !== 'rec' || price !== 'all');
+}
+// după o schimbare de filtru făcută mai jos în listă, revino la începutul catalogului
+function toCatalog() { const c = $('#catalog'); if (c.getBoundingClientRect().top < 0) c.scrollIntoView(); }
 function sortMenu(open) {
   const m = $('#sortM'), b = $('#sort'); if (!m || m.hidden === !open) return;
   m.hidden = !open; b.setAttribute('aria-expanded', open);
@@ -604,25 +648,46 @@ document.addEventListener('click', e => { if (!e.target.closest('.srt')) sortMen
 
 function match(p) {
   if (filter === 'el' || filter === 'ea') { if (!p.t.includes(filter)) return false; }
-  else if (filter === 'sub400') { if (p.pr >= 400) return false; }
+  else if (filter === 'sub499') { if (p.pr > 499) return false; }
   else if (filter !== 'toate' && p.c !== filter) return false;
+  if (price !== 'all' && p.pr > +price) return false;
   if (q) { const h = (p.n + ' ' + p.d + ' ' + CATS[p.c]).toLowerCase(); if (!q.split(/\s+/).every(w => h.includes(w))) return false; }
   return true;
 }
-function render() {
-  let list = P.filter(match);
-  if (sort === 'asc') list = [...list].sort((a,b) => a.pr - b.pr);
-  if (sort === 'desc') list = [...list].sort((a,b) => b.pr - a.pr);
-  document.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chip === filter));
-  $('#count').textContent = list.length + (list.length === 1 ? ' produs' : ' produse');
-  $('#grid').innerHTML = list.length ? list.map((p, i) => `
+const card = (p, i) => `
     <button class="p" data-open="${p.id}" style="--i:${i}">
       <span class="im"><img src="img/${p.id}.jpg" alt="${esc(p.n)}" loading="lazy"><span class="tag">${CATS[p.c]}</span></span>
       <h3>${esc(p.n)}</h3>
       <span class="row"><span class="pr">${p.from ? 'de la ' : ''}${lei(p.pr)}</span><span class="add" data-add="${p.id}" aria-label="Adaugă în coș">${plus}</span></span>
-    </button>`).join('') : `<div class="empty">Niciun produs nu se potrivește. <button class="chip" data-chip="toate" style="margin-left:8px">Arată toate</button></div>`;
+    </button>`;
+function featFirst(list) {
+  const r = id => { const k = FEAT.indexOf(id); return k < 0 ? 1e3 : k; };
+  return list.map((p, i) => [p, i]).sort((a, b) => r(a[0].id) - r(b[0].id) || a[1] - b[1]).map(x => x[0]);
 }
-function setFilter(f, go) { filter = f; render(); if (go) $('#catalog').scrollIntoView(); }
+// more = true: adaugă următoarele produse sub cele afișate, fără să le redesenez pe cele de sus
+function render(more) {
+  let list = P.filter(match);
+  if (sort === 'asc') list = [...list].sort((a,b) => a.pr - b.pr);
+  else if (sort === 'desc') list = [...list].sort((a,b) => b.pr - a.pr);
+  else list = featFirst(list);
+  document.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chip === filter));
+  $('#count').textContent = list.length + (list.length === 1 ? ' produs' : ' produse');
+  const g = $('#grid');
+  if (!list.length) {
+    g.innerHTML = `<div class="empty">Niciun produs nu se potrivește. <button class="chip" data-chip="toate" style="margin-left:8px">Arată toate</button></div>`;
+    shown = 0;
+  } else if (more) {
+    const from = shown; shown = Math.min(list.length, shown + PAGE);
+    g.insertAdjacentHTML('beforeend', list.slice(from, shown).map(card).join(''));
+  } else {
+    shown = Math.min(list.length, PAGE0);
+    g.innerHTML = list.slice(0, shown).map(card).join('');
+  }
+  const left = list.length - shown;
+  $('#moreW').hidden = left <= 0;
+  $('#moreN').textContent = left > 0 ? `(încă ${left})` : '';
+}
+function setFilter(f, go) { filter = f; if (price !== 'all' && f.startsWith('sub')) { price = 'all'; document.querySelectorAll('[data-price]').forEach(b => b.setAttribute('aria-selected', b.dataset.price === 'all')); sortLabel(); } render(); if (go) $('#catalog').scrollIntoView(); else toCatalog(); }
 
 // modal produs
 let cur = null, qty = 1, vari = null;
@@ -795,7 +860,9 @@ document.addEventListener('click', e => {
   if (t.dataset.add) { e.stopPropagation(); add(t.dataset.add); return; }
   if (e.target.closest('[data-add]')) { add(e.target.closest('[data-add]').dataset.add); return; }
   if (t.id === 'sort') { sortMenu($('#sortM').hidden); return; }
-  if (t.dataset.sort) { sort = t.dataset.sort; $('#sortL').textContent = t.textContent; document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-selected', b === t)); sortMenu(false); $('#sort').focus(); render(); return; }
+  if (t.id === 'more') { render(true); return; }
+  if (t.dataset.sort) { sort = t.dataset.sort; document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-selected', b === t)); sortLabel(); sortMenu(false); $('#sort').focus(); render(); toCatalog(); return; }
+  if (t.dataset.price) { price = t.dataset.price; if (filter === 'sub499') filter = 'toate'; document.querySelectorAll('[data-price]').forEach(b => b.setAttribute('aria-selected', b === t)); sortLabel(); sortMenu(false); $('#sort').focus(); render(); toCatalog(); return; }
   if (t.dataset.open) return openP(t.dataset.open);
   if (t.dataset.chip) return setFilter(t.dataset.chip);
   if (t.dataset.gbf) { gbF = t.dataset.gbf; gbList(); return; }

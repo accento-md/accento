@@ -38,6 +38,12 @@ Te rog să păstrezi designul și funcțiile existente și să modifici doar ce 
   În Gift Box perechea are preț fix și nu intră în reducerea de cutie.
 - Variantele pot avea `old` (preț tăiat + „Economisești”), iar produsul poate avea `nt` (notă sub butonul de cumpărare).
 
+- Catalog: pe telefon 2 coloane; la început apar 16 produse (PAGE0), apoi câte 20 (PAGE) cu „Arată mai multe”.
+  La „Recomandate”, primele sunt produsele din lista FEAT (selecție manuală; pe viitor: produse populare din comenzi).
+  Meniul „Sortare” are și „Buget”: Sub 499 / 699 / 999 / 1499 lei (PRICES, include prețul limită). Butonul rapid „Sub 499 lei” e în rândul de filtre.
+  Bara de filtre rămâne fixată sus la derulare; pe telefon filtrele sunt pe un rând glisabil.
+- Pagina Acasă: 6 videouri (img/hero-1…6.mp4, poster img/hero-poster.jpg) rulează pe rând cu crossfade.
+
 ## Reguli
 - Mărcile producătorilor de ceasuri (Casio, Pagani Design, Poedagar, Dearno, Benyar, Pladen, Tomi, Fairwhale) se pot scrie. Pentru Calvin Klein se scrie doar „CK”, iar colierul cu logo Lacoste apare ca „Colier luxos”.
 - Pozele noi se micșorează la cel mult 1000 px pe latura lungă, JPEG de calitate 80, cu numele egal cu id-ul produsului.
