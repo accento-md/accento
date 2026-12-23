@@ -47,10 +47,12 @@ Te rog să păstrezi designul și funcțiile existente și să modifici doar ce 
   În fereastră: „Distribuie” pe telefon (meniul de partajare), „Copiază linkul” pe calculator. În previzualizare se folosește SITE_URL.
 - Fereastra produsului are „Poate îți place și”: 4 produse din aceeași categorie, același public (el/ea), preț apropiat.
 - Secțiunea „Livrare și plată” (#livrare, link în meniu): Chișinău 1–2 zile (curier sau ridicare), restul țării 1–2 zile rutieră / 3–4 zile poștă,
-  plata numerar la primire, costul livrării se comunică la telefon. Același rezumat apare sub „Livrare” în formularul de comandă.
-- Buton flotant „Scrie-ne” (dreapta jos) → https://ig.me/m/accento.md (mesaj direct pe Instagram).
+  plata numerar la primire. LIVRARE: gratuită de la 599 lei; sub 599 lei 20–40 lei în Chișinău, 40–70 lei în afara Chișinăului.
+  Coșul arată „Mai adaugă X lei pentru livrare gratuită”; comanda primește rândul „Livrare: …”. Același rezumat apare sub „Livrare” în formularul de comandă.
+- Buton flotant „Scrie-ne” (dreapta jos) deschide un mic meniu: Instagram (https://ig.me/m/accento.md) și Messenger (https://m.me/1505859535949987).
 - Cadou la comandă (PROMO): de la 799 lei pix elegant + 2 rezerve, de la 1199 lei pix negru + notebook + rezervă.
   Coșul arată cât mai trebuie adăugat (bară de progres); cadoul apare ca rând în comandă (Sheets/Telegram). PROMO = [] sau PROMO_PANA o oprește.
+  Promoția durează până se termină cadourile (în limita stocului); Ana-Maria anunță când se oprește.
 - Etichete pe carduri: „Set” automat (produse cu variantă „Set…”), „Nou” pentru lista NOU până la NOU_PANA (2027-01-31).
 - Previzualizarea linkului (og:image): img/og-accento.jpg, 1200×630, titlul „Accento – cadouri și accesorii”.
 

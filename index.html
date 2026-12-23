@@ -340,7 +340,8 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
 .lv .li{width:46px;height:46px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--gt)}
 .lv .li svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lv h3{font-size:26px}.lv p{margin:0;color:var(--mute);font-size:15px}.lv p b{color:var(--ink);font-weight:600}
-.lvn{margin:22px 0 0;color:var(--mute);font-size:14px;text-align:center}
+.lvn{margin:22px auto 0;max-width:760px;background:var(--card);border-radius:999px;padding:14px 26px;color:var(--mute);font-size:15px;text-align:center}.lvn b{color:var(--gt)}
+@media(max-width:520px){.lvn{border-radius:18px;padding:14px 18px;font-size:14px}}
 @media(max-width:900px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.lv{grid-template-columns:1fr;gap:12px}.lv article{flex-direction:row;align-items:flex-start;gap:16px;padding:18px}.lv .li{flex:none}.lv h3{font-size:23px;margin-bottom:2px}}
 </style>
@@ -353,7 +354,7 @@ nav.main a.on{background:var(--card)}nav.main a:hover{background:var(--card)}
       <article><span class="li"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg></span><div><h3>Plata la primire</h3><p>Plătești <b>numerar la primire</b>, după ce vezi produsul. Fără plată online.</p></div></article>
       <article><span class="li"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span><div><h3>Comandă simplă</h3><p>Adaugi produsele în coș, lași numele și telefonul. <b>Te sunăm</b> și confirmăm comanda, fără cont.</p></div></article>
     </div>
-    <p class="lvn">Costul livrării depinde de localitate și ți-l spunem când te sunăm pentru confirmare.</p>
+    <p class="lvn"><b>Livrare gratuită de la 599 lei.</b> Pentru comenzile sub 599 lei, livrarea costă 20–40 lei în Chișinău și 40–70 lei în afara Chișinăului.</p>
   </div>
 </section>
 
@@ -440,10 +441,15 @@ form.ord textarea{min-height:84px;resize:vertical}
 .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* buton flotant „Scrie-ne” */
-.fab{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:999px;background:var(--g);color:var(--on);font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .25s,opacity .3s,filter .25s;animation:fade .5s 1.2s backwards}
+.fabw{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fabm{display:grid;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);animation:pop .25s both}
+.fabm[hidden]{display:none}
+.fabm a{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+.fabm a:hover{background:var(--card)}.fabm svg{width:22px;height:22px;color:var(--gt)}
+.fab{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:999px;background:var(--g);color:var(--on);font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .25s,opacity .3s,filter .25s;animation:fade .5s 1.2s backwards}
 .fab svg{width:24px;height:24px;flex:none}.fab:hover{filter:brightness(1.1);transform:translateY(-2px)}
-.ov.on ~ .fab{opacity:0;pointer-events:none;transform:translateY(10px)}
-@media(max-width:700px){.fab{width:54px;padding:0;justify-content:center;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.ov.on ~ .fabw{opacity:0;pointer-events:none;transform:translateY(10px)}
+@media(max-width:700px){.fabw{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.fab{width:54px;padding:0;justify-content:center}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 /* etichete pe carduri */
 .p .bd{position:absolute;right:12px;top:12px;display:flex;gap:6px}
 .p .bd b{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em}
@@ -504,7 +510,7 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -22px rgba(35,
   <div class="df" id="dFoot"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
-<a class="fab" id="fab" href="https://ig.me/m/accento.md" target="_blank" rel="noopener" aria-label="Scrie-ne pe Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.9 0-8.5 3.5-8.5 8 0 2.4 1 4.5 2.7 6v3l3-1.6c.9.3 1.8.4 2.8.4 4.9 0 8.5-3.5 8.5-8s-3.6-8-8.5-8Z"/><path d="m7.5 13.5 3-3 2.5 2 3.5-3"/></svg><span>Scrie-ne</span></a>
+<div class="fabw" id="fabw"><div class="fabm" id="fabm" hidden><a href="https://ig.me/m/accento.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://m.me/1505859535949987" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.9 0-8.5 3.5-8.5 8 0 2.4 1 4.5 2.7 6v3l3-1.6c.9.3 1.8.4 2.8.4 4.9 0 8.5-3.5 8.5-8s-3.6-8-8.5-8Z"/><path d="m7.5 13.5 3-3 2.5 2 3.5-3"/></svg>Messenger</a></div><button class="fab" id="fab" aria-expanded="false" aria-controls="fabm" aria-label="Scrie-ne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.9 0-8.5 3.5-8.5 8 0 2.4 1 4.5 2.7 6v3l3-1.6c.9.3 1.8.4 2.8.4 4.9 0 8.5-3.5 8.5-8s-3.6-8-8.5-8Z"/><path d="m7.5 13.5 3-3 2.5 2 3.5-3"/></svg><span>Scrie-ne</span></button></div>
 
 <script>
 {
@@ -527,6 +533,10 @@ const PROMO = [
 ];
 const PROMO_PANA = '';
 
+// Livrare: gratuită de la GRATIS lei; sub această sumă costă cât scrie mai jos (se confirmă la telefon).
+const LIVRARE = { gratis: 599, chisinau: '20–40 lei', afara: '40–70 lei' };
+const MESSENGER = 'https://m.me/1505859535949987';
+
 // Eticheta „Nou” pe carduri: produsele de mai jos, până la data NOU_PANA (după ea eticheta dispare singură).
 // Eticheta „Set” apare automat la produsele care au o variantă „Set…”.
 const NOU = ['ceas-minimalist','set-cristale-patrate','set-flori-cristale','set-insertii-marmorate',
@@ -535,7 +545,7 @@ const NOU = ['ceas-minimalist','set-cristale-patrate','set-flori-cristale','set-
   'ceas-fairwhale-sport','ceas-benyar-automatic','ceas-pagani-alb-texturat','ceas-benyar-cronograf-verde',
   'ceas-benyar-cronograf-albastru','ceas-casio-a168wa','ceas-casio-gshock-verde','ceas-casio-mtp-1381',
   'ceas-casio-aq230-alb','ceas-casio-aq230-piersica','ceas-who-cares','ceas-pladen-maro','ceas-pladen-albastru',
-  'ceas-chronos-galben','ceas-casio-mtd-135d'];
+  'ceas-chronos-galben','ceas-casio-mtd-135d','colier-luxos'];
 const NOU_PANA = '2027-01-31';
 
 const CATS = {
@@ -616,6 +626,7 @@ const P = [
   {id:'ceas-pladen-albastru', n:'Ceas Pladen argintiu, cadran albastru', c:'ceasuri', pr:910, t:['el'], d:'Ceas bărbătesc Pladen cu design premium: carcasă argintie cu lunetă periată, cadran albastru texturat cu cifre clare și curea din silicon albastru, comodă și rezistentă.', x:['Carcasă argintie, lunetă periată','Cadran albastru texturat, afișaj dată','Curea din silicon albastru','Nou, în cutie']},
   {id:'ceas-chronos-galben', n:'Ceas Chronos, cadran galben', c:'ceasuri', pr:750, t:['el','ea'], g:['ceas-chronos-galben-detaliu'], d:'Ceas Chronos stilat, cu cadran galben intens, indexuri argintii, afișaj pentru dată și brățară metalică. Un cadou potrivit pentru orice ocazie: zi de naștere, aniversare sau o surpriză specială.', x:['Mecanism quartz','Cadran galben, afișaj dată','Brățară metalică','Cutie cadou inclusă']},
   {id:'ceas-casio-mtd-135d', n:'Ceas Casio MTD-135D-3AV, cadran verde', c:'ceasuri', pr:1630, t:['el'], d:'Casio MTD-135D-3AV, un ceas bărbătesc sportiv cu cadran verde texturat, lunetă verde din aluminiu și brățară din oțel inoxidabil. Indexuri mari, ușor de citit.', x:['Mecanism quartz, analog cu 3 ace','Afișaj dată','Carcasă și brățară din oțel inoxidabil, lunetă din aluminiu','Geam mineral']},
+  {id:'colier-luxos', n:'Colier luxos', c:'bijuterii', pr:499, t:['el','ea'], d:'Lanț fin din oțel inoxidabil, cu pandantiv crocodil în relief, cu detalii texturate. Discret, se poartă zilnic.', x:['Oțel inoxidabil','Finisaj argintiu','Pandantiv crocodil în relief']},
   {id:'curea-ck', n:'Curea CK neagră, cataramă tip placă', c:'accesorii', pr:399, t:['el'], d:'Curea CK din piele neagră cu textură fină și cataramă tip placă, neagră cu inserție lucioasă și logo. Sobră și elegantă, merge la costum și la blugi.', x:['Piele neagră cu textură fină','Cataramă tip placă cu logo','Potrivită pentru ținute business și casual']}
 ];
 // variante: text simplu sau {n, pr, img}; prețul de bază = cel mai mic
@@ -739,7 +750,8 @@ function sortMenu(open) {
   m.hidden = !open; b.setAttribute('aria-expanded', open);
   if (open) m.querySelector('[aria-selected=true]').focus();
 }
-document.addEventListener('click', e => { if (!e.target.closest('.srt')) sortMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('.srt')) sortMenu(false); if (!e.target.closest('#fabw') || e.target.closest('.fabm a')) fabMenu(false); });
+function fabMenu(open) { const m = $('#fabm'); if (!m) return; m.hidden = !open; $('#fab').setAttribute('aria-expanded', open); }
 
 function match(p) {
   if (filter === 'el' || filter === 'ea') { if (!p.t.includes(filter)) return false; }
@@ -873,13 +885,19 @@ function promoState() {
   const tot = total(), tiers = [...PROMO].sort((a, b) => a.de - b.de);
   return { tot, got: tiers.filter(x => tot >= x.de).pop() || null, next: tiers.find(x => tot < x.de) || null };
 }
+const leiL = v => v === 1 ? '1 leu' : lei(v);
+// caseta din coș: livrare gratuită + cadou la comandă, cu bară până la următorul prag
 function promoHTML() {
-  const st = promoState(); if (!st) return '';
-  const { tot, got, next } = st;
-  const left = next ? (next.de - tot === 1 ? '1 leu' : lei(next.de - tot)) : '';
-  const msg = !got ? `Mai adaugă <b>${left}</b> și primești cadou: <b>${esc(next.n)}</b>.`
-    : `🎁 Primești cadou: <b>${esc(got.n)}</b>.` + (next ? `<br>Mai adaugă ${left} și primești: <b>${esc(next.n)}</b>.` : '');
-  return `<div class="cpromo"><span>${msg}</span>${next ? `<span class="pb"><i style="width:${Math.min(100, Math.round(tot / next.de * 100))}%"></i></span>` : ''}</div>`;
+  const tot = total(), st = promoState(), rows = [];
+  const freeOk = tot >= LIVRARE.gratis;
+  rows.push(freeOk ? '✓ <b>Livrare gratuită</b>' : `🚚 Mai adaugă <b>${leiL(LIVRARE.gratis - tot)}</b> pentru <b>livrare gratuită</b>.`);
+  if (st) {
+    const { got, next } = st;
+    if (got) rows.push(`🎁 Primești cadou: <b>${esc(got.n)}</b>.`);
+    if (next) rows.push(freeOk || got ? `Mai adaugă ${leiL(next.de - tot)} și primești cadou: <b>${esc(next.n)}</b>.` : `🎁 De la ${lei(next.de)} primești cadou: <b>${esc(next.n)}</b>.`);
+  }
+  const goal = !freeOk ? LIVRARE.gratis : (st && st.next ? st.next.de : 0);
+  return `<div class="cpromo"><span>${rows.join('<br>')}${st ? '<br><small style="color:var(--mute)">Cadourile se oferă în limita stocului.</small>' : ''}</span>${goal ? `<span class="pb"><i style="width:${Math.min(100, Math.round(tot / goal * 100))}%"></i></span>` : ''}</div>`;
 }
 function badge() { const b = $('#badge'), n = items(); b.hidden = !n; b.textContent = n; }
 let checkout = false, done = null;
@@ -907,7 +925,7 @@ function drawCart() {
     body.innerHTML = `<form class="ord" id="ord" novalidate>
       <label>Nume și prenume<input name="nume" autocomplete="name" required></label>
       <label>Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="Ex.: 069 123 456" required></label>
-      <label>Livrare<select name="liv"><option>Livrare prin curier</option><option>Ridicare personală</option></select><span class="fhint">Chișinău: 1–2 zile · restul țării: 1–2 zile prin rutieră sau 3–4 zile prin poștă. Plata numerar la primire.</span></label>
+      <label>Livrare<select name="liv"><option>Livrare prin curier</option><option>Ridicare personală</option></select><span class="fhint">Chișinău: 1–2 zile · restul țării: 1–2 zile prin rutieră sau 3–4 zile prin poștă. Gratuit de la 599 lei; sub 599 lei: 20–40 lei în Chișinău, 40–70 lei în afara Chișinăului. Plata numerar la primire.</span></label>
       <label id="adrL">Adresa de livrare<input name="adr" autocomplete="street-address" placeholder="Localitate, stradă, nr."></label>
       <label>Observații <span class="opt">(opțional)</span><textarea name="obs" placeholder="Mărime inel, mesaj pe felicitare, „gift box”…"></textarea></label>
       <input name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -942,6 +960,7 @@ async function submit(e) {
   const lines = cart.map(i => { if (isGB(i)) { const r = gbPrice(i.gb); return [`• Gift Box personalizat × ${i.q} — ${lei(r.fin * i.q)}`, ...i.gb.map(x => { const p = byId(x.id); return `   – ${p.n}${x.v ? ' (' + x.v + ')' : ''} × ${x.q} — ${lei(priceOf(p, x.v) * x.q)}`; }), ...r.pairs.map(o => `   ${o.label} −${lei(o.amt)}`), r.tier ? `   Reducere Gift Box −${lei(r.tier)}` : '', r.save ? `   Preț inițial ${lei(r.full)}, economie totală −${lei(r.save)}` : ''].filter(Boolean).join('\n'); } const p = byId(i.id); return `• ${p.n}${i.v ? ' (' + i.v + ')' : ''} × ${i.q} — ${lei(priceOf(p, i.v) * i.q)}`; });
   cartPairs().out.forEach(o => lines.push(`• ${o.label}: −${lei(o.amt)}`));
   const gift = (promoState() || {}).got; if (gift) lines.push(`• Cadou la comandă: ${gift.n} — gratuit`);
+  if (curier) lines.push(total() >= LIVRARE.gratis ? '• Livrare: gratuită' : `• Livrare: ${LIVRARE.chisinau} în Chișinău / ${LIVRARE.afara} în afara Chișinăului (se confirmă la telefon)`);
   const text = [`Comanda ${nr} – Accento`, '', ...lines, '', `Total: ${lei(total())}`, '', `Nume: ${v('nume')}`, `Telefon: ${v('tel')}`, `Livrare: ${v('liv')}`, curier ? `Adresa: ${v('adr')}` : '', v('obs') ? `Observații: ${v('obs')}` : ''].filter((l,i,a) => l || a[i-1]).join('\n').trim();
   let sent = false;
   if (ORDER_URL && !v('site_web')) {
@@ -961,7 +980,7 @@ async function submit(e) {
 function showErr(m, el) { $('#err').textContent = m; el.focus(); }
 
 // contact
-$('#contactList').innerHTML = [['Telefon',CONTACT.telefon],['Instagram',CONTACT.instagram],['E-mail',CONTACT.email]].map(([k,v]) => `<li><b>${k}</b><span>${esc(v || 'de completat')}</span></li>`).join('');
+$('#contactList').innerHTML = [['Telefon',CONTACT.telefon],['Instagram',CONTACT.instagram],['Messenger','m.me/1505859535949987'],['E-mail',CONTACT.email]].map(([k,v]) => `<li><b>${k}</b><span>${esc(v || 'de completat')}</span></li>`).join('');
 
 let tt;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
@@ -1030,6 +1049,7 @@ document.addEventListener('click', e => {
   if (t.dataset.q) { qty = Math.max(1, qty + +t.dataset.q); $('#mQty').textContent = qty; return; }
   if (t.id === 'mAdd') { add(cur.id, qty, vari); closeAll(); return; }
   if (t.id === 'mShare') { shareP(cur); return; }
+  if (t.id === 'fab') { fabMenu($('#fabm').hidden); return; }
   if (t.dataset.cq) { const i = cart[+t.dataset.cq]; i.q = Math.max(1, i.q + +t.dataset.d); save(); badge(); drawCart(); return; }
   if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); save(); badge(); drawCart(); return; }
   if (t.id === 'toCheckout') { checkout = true; drawCart(); return; }
@@ -1044,7 +1064,7 @@ $('#searchBtn').onclick = () => { const s = $('#sbar').classList.toggle('on'); i
 $('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') $('#catalog').scrollIntoView(); });
 document.addEventListener('change', e => { if (e.target.id === 'sort') { sort = e.target.value; render(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { sortMenu(false); closeAll(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { sortMenu(false); fabMenu(false); closeAll(); } });
 
 render(); badge(); gbList(); gbBox();
 openFromHash();
